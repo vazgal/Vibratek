@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)https://gstc3.odoo.com/odoo/action-21/new?debug=assets%2Ctests -->
+<html data-jetski-tab-id="error"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style id="ace-monokai">.ace-monokai .ace_gutter {
+  background: #2F3129;
+  color: #8F908A
+}
+
+.ace-monokai .ace_print-margin {
+  width: 1px;
+  background: #555651
+}
+
+.ace-monokai {
+  background-color: #272822;
+  color: #F8F8F2
+}
+
+.ace-monokai .ace_cursor {
+  color: #F8F8F0
+}
+
+.ace-monokai .ace_marker-layer .ace_selection {
+  background: #49483E
+}
+
+.ace-monokai.ace_multiselect .ace_selection.ace_start {
+  box-shadow: 0 0 3px 0px #272822;
+}
+
+.ace-monokai .ace_marker-layer .ace_step {
+  background: rgb(102, 82, 0)
+}
+
+.ace-monokai .ace_marker-layer .ace_bracket {
+  margin: -1px 0 0 -1px;
+  border: 1px solid #49483E
+}
+
+.ace-monokai .ace_marker-layer .ace_active-line {
+  background: #202020
+}
+
+.ace-monokai .ace_gutter-active-line {
+  background-color: #272727
+}
+
+.ace-monokai .ace_marker-layer .ace_selected-word {
+  border: 1px solid #49483E
+}
+
+.ace-monokai .ace_invisible {
+  color: #52524d
+}
+
+.ace-monokai .ace_entity.ace_name.ace_tag,
+.ace-monokai .ace_keyword,
+.ace-monokai .ace_meta.ace_tag,
+.ace-monokai .ace_storage {
+  color: #F92672
+}
+
+.ace-monokai .ace_punctuation,
+.ace-monokai .ace_punctuation.ace_tag {
+  color: #fff
+}
+
+.ace-monokai .ace_constant.ace_character,
+.ace-monokai .ace_constant.ace_language,
+.ace-monokai .ace_constant.ace_numeric,
+.ace-monokai .ace_constant.ace_other {
+  color: #AE81FF
+}
+
+.ace-monokai .ace_invalid {
+  color: #F8F8F0;
+  background-color: #F92672
+}
+
+.ace-monokai .ace_invalid.ace_deprecated {
+  color: #F8F8F0;
+  background-color: #AE81FF
+}
+
+.ace-monokai .ace_support.ace_constant,
+.ace-monokai .ace_support.ace_function {
+  color: #66D9EF
+}
+
+.ace-monokai .ace_fold {
+  background-color: #A6E22E;
+  border-color: #F8F8F2
+}
+
+.ace-monokai .ace_storage.ace_type,
+.ace-monokai .ace_support.ace_class,
+.ace-monokai .ace_support.ace_type {
+  font-style: italic;
+  color: #66D9EF
+}
+
+.ace-monokai .ace_entity.ace_name.ace_function,
+.ace-monokai .ace_entity.ace_other,
+.ace-monokai .ace_entity.ace_other.ace_attribute-name,
+.ace-monokai .ace_variable {
+  color: #A6E22E
+}
+
+.ace-monokai .ace_variable.ace_parameter {
+  font-style: italic;
+  color: #FD971F
+}
+
+.ace-monokai .ace_string {
+  color: #E6DB74
+}
+
+.ace-monokai .ace_comment {
+  color: #75715E
+}
+
+.ace-monokai .ace_indent-guide {
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAEklEQVQImWPQ0FD0ZXBzd/wPAAjVAoxeSgNeAAAAAElFTkSuQmCC) right repeat-y
+}
+
+.ace-monokai .ace_indent-guide-active {
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAEklEQVQIW2PQ1dX9zzBz5sz/ABCcBFFentLlAAAAAElFTkSuQmCC) right repeat-y;
+}
+
+/*# sourceURL=ace/css/ace-monokai */</style><style id="error_marker.css">
+    .error_widget_wrapper {
+        background: inherit;
+        color: inherit;
+        border:none
+    }
+    .error_widget {
+        border-top: solid 2px;
+        border-bottom: solid 2px;
+        margin: 5px 0;
+        padding: 10px 40px;
+        white-space: pre-wrap;
+    }
+    .error_widget.ace_error, .error_widget_arrow.ace_error{
+        border-color: #ff5a5a
+    }
+    .error_widget.ace_warning, .error_widget_arrow.ace_warning{
+        border-color: #F1D817
+    }
+    .error_widget.ace_info, .error_widget_arrow.ace_info{
+        border-color: #5a5a5a
+    }
+    .error_widget.ace_ok, .error_widget_arrow.ace_ok{
+        border-color: #5aaa5a
+    }
+    .error_widget_arrow {
+        position: absolute;
+        border: solid 5px;
+        border-top-color: transparent!important;
+        border-right-color: transparent!important;
+        border-left-color: transparent!important;
+        top: -5px;
+    }
+
+/*# sourceURL=ace/css/error_marker.css */</style><style id="ace-tm">.ace-tm .ace_gutter {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.ace-tm .ace_print-margin {
+  width: 1px;
+  background: #e8e8e8;
+}
+
+.ace-tm .ace_fold {
+    background-color: #6B72E6;
+}
+
+.ace-tm {
+  background-color: #FFFFFF;
+  color: black;
+}
+
+.ace-tm .ace_cursor {
+  color: black;
+}
+        
+.ace-tm .ace_invisible {
+  color: rgb(191, 191, 191);
+}
+
+.ace-tm .ace_storage,
+.ace-tm .ace_keyword {
+  color: blue;
+}
+
+.ace-tm .ace_constant {
+  color: rgb(197, 6, 11);
+}
+
+.ace-tm .ace_constant.ace_buildin {
+  color: rgb(88, 72, 246);
+}
+
+.ace-tm .ace_constant.ace_language {
+  color: rgb(88, 92, 246);
+}
+
+.ace-tm .ace_constant.ace_library {
+  color: rgb(6, 150, 14);
+}
+
+.ace-tm .ace_invalid {
+  background-color: rgba(255, 0, 0, 0.1);
+  color: red;
+}
+
+.ace-tm .ace_support.ace_function {
+  color: rgb(60, 76, 114);
+}
+
+.ace-tm .ace_support.ace_constant {
+  color: rgb(6, 150, 14);
+}
+
+.ace-tm .ace_support.ace_type,
+.ace-tm .ace_support.ace_class {
+  color: rgb(109, 121, 222);
+}
+
+.ace-tm .ace_keyword.ace_operator {
+  color: rgb(104, 118, 135);
+}
+
+.ace-tm .ace_string {
+  color: rgb(3, 106, 7);
+}
+
+.ace-tm .ace_comment {
+  color: rgb(76, 136, 107);
+}
+
+.ace-tm .ace_comment.ace_doc {
+  color: rgb(0, 102, 255);
+}
+
+.ace-tm .ace_comment.ace_doc.ace_tag {
+  color: rgb(128, 159, 191);
+}
+
+.ace-tm .ace_constant.ace_numeric {
+  color: rgb(0, 0, 205);
+}
+
+.ace-tm .ace_variable {
+  color: rgb(49, 132, 149);
+}
+
+.ace-tm .ace_xml-pe {
+  color: rgb(104, 104, 91);
+}
+
+.ace-tm .ace_entity.ace_name.ace_function {
+  color: #0000A2;
+}
+
+
+.ace-tm .ace_heading {
+  color: rgb(12, 7, 255);
+}
+
+.ace-tm .ace_list {
+  color:rgb(185, 6, 144);
+}
+
+.ace-tm .ace_meta.ace_tag {
+  color:rgb(0, 22, 142);
+}
+
+.ace-tm .ace_string.ace_regex {
+  color: rgb(255, 0, 0)
+}
+
+.ace-tm .ace_marker-layer .ace_selection {
+  background: rgb(181, 213, 255);
+}
+.ace-tm.ace_multiselect .ace_selection.ace_start {
+  box-shadow: 0 0 3px 0px white;
+}
+.ace-tm .ace_marker-layer .ace_step {
+  background: rgb(252, 255, 0);
+}
+
+.ace-tm .ace_marker-layer .ace_stack {
+  background: rgb(164, 229, 101);
+}
+
+.ace-tm .ace_marker-layer .ace_bracket {
+  margin: -1px 0 0 -1px;
+  border: 1px solid rgb(192, 192, 192);
+}
+
+.ace-tm .ace_marker-layer .ace_active-line {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.ace-tm .ace_gutter-active-line {
+    background-color : #dcdcdc;
+}
+
+.ace-tm .ace_marker-layer .ace_selected-word {
+  background: rgb(250, 250, 255);
+  border: 1px solid rgb(200, 200, 250);
+}
+
+.ace-tm .ace_indent-guide {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAE0lEQVQImWP4////f4bLly//BwAmVgd1/w11/gAAAABJRU5ErkJggg==") right repeat-y;
+}
+
+.ace-tm .ace_indent-guide-active {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAAZSURBVHjaYvj///9/hivKyv8BAAAA//8DACLqBhbvk+/eAAAAAElFTkSuQmCC") right repeat-y;
+}
+
+/*# sourceURL=ace/css/ace-tm */</style><style id="ace_editor.css">
+.ace_br1 {border-top-left-radius    : 3px;}
+.ace_br2 {border-top-right-radius   : 3px;}
+.ace_br3 {border-top-left-radius    : 3px; border-top-right-radius:    3px;}
+.ace_br4 {border-bottom-right-radius: 3px;}
+.ace_br5 {border-top-left-radius    : 3px; border-bottom-right-radius: 3px;}
+.ace_br6 {border-top-right-radius   : 3px; border-bottom-right-radius: 3px;}
+.ace_br7 {border-top-left-radius    : 3px; border-top-right-radius:    3px; border-bottom-right-radius: 3px;}
+.ace_br8 {border-bottom-left-radius : 3px;}
+.ace_br9 {border-top-left-radius    : 3px; border-bottom-left-radius:  3px;}
+.ace_br10{border-top-right-radius   : 3px; border-bottom-left-radius:  3px;}
+.ace_br11{border-top-left-radius    : 3px; border-top-right-radius:    3px; border-bottom-left-radius:  3px;}
+.ace_br12{border-bottom-right-radius: 3px; border-bottom-left-radius:  3px;}
+.ace_br13{border-top-left-radius    : 3px; border-bottom-right-radius: 3px; border-bottom-left-radius:  3px;}
+.ace_br14{border-top-right-radius   : 3px; border-bottom-right-radius: 3px; border-bottom-left-radius:  3px;}
+.ace_br15{border-top-left-radius    : 3px; border-top-right-radius:    3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px;}
+
+
+.ace_editor {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    font: 12px/normal 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'Source Code Pro', 'source-code-pro', monospace;
+    direction: ltr;
+    text-align: left;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    forced-color-adjust: none;
+}
+
+.ace_scroller {
+    position: absolute;
+    overflow: hidden;
+    top: 0;
+    bottom: 0;
+    background-color: inherit;
+    -ms-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: text;
+}
+
+.ace_content {
+    position: absolute;
+    box-sizing: border-box;
+    min-width: 100%;
+    contain: style size layout;
+    font-variant-ligatures: no-common-ligatures;
+}
+.ace_invisible {
+    font-variant-ligatures: none;
+}
+
+.ace_keyboard-focus:focus {
+    box-shadow: inset 0 0 0 2px #5E9ED6;
+    outline: none;
+}
+
+.ace_dragging .ace_scroller:before{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    content: '';
+    background: rgba(250, 250, 250, 0.01);
+    z-index: 1000;
+}
+.ace_dragging.ace_dark .ace_scroller:before{
+    background: rgba(0, 0, 0, 0.01);
+}
+
+.ace_gutter {
+    position: absolute;
+    overflow : hidden;
+    width: auto;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    cursor: default;
+    z-index: 4;
+    -ms-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    contain: style size layout;
+}
+
+.ace_gutter-active-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+.ace_scroller.ace_scroll-left:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    box-shadow: 17px 0 16px -16px rgba(0, 0, 0, 0.4) inset;
+    pointer-events: none;
+}
+
+.ace_gutter-cell, .ace_gutter-cell_svg-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding-left: 19px;
+    padding-right: 6px;
+    background-repeat: no-repeat;
+}
+
+.ace_gutter-cell_svg-icons .ace_gutter_annotation {
+    margin-left: -14px;
+    float: left;
+}
+
+.ace_gutter-cell .ace_gutter_annotation {
+    margin-left: -19px;
+    float: left;
+}
+
+.ace_gutter-cell.ace_error, .ace_icon.ace_error, .ace_icon.ace_error_fold, .ace_gutter-cell.ace_security, .ace_icon.ace_security, .ace_icon.ace_security_fold {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAABOFBMVEX/////////QRswFAb/Ui4wFAYwFAYwFAaWGAfDRymzOSH/PxswFAb/SiUwFAYwFAbUPRvjQiDllog5HhHdRybsTi3/Tyv9Tir+Syj/UC3////XurebMBIwFAb/RSHbPx/gUzfdwL3kzMivKBAwFAbbvbnhPx66NhowFAYwFAaZJg8wFAaxKBDZurf/RB6mMxb/SCMwFAYwFAbxQB3+RB4wFAb/Qhy4Oh+4QifbNRcwFAYwFAYwFAb/QRzdNhgwFAYwFAbav7v/Uy7oaE68MBK5LxLewr/r2NXewLswFAaxJw4wFAbkPRy2PyYwFAaxKhLm1tMwFAazPiQwFAaUGAb/QBrfOx3bvrv/VC/maE4wFAbRPBq6MRO8Qynew8Dp2tjfwb0wFAbx6eju5+by6uns4uH9/f36+vr/GkHjAAAAYnRSTlMAGt+64rnWu/bo8eAA4InH3+DwoN7j4eLi4xP99Nfg4+b+/u9B/eDs1MD1mO7+4PHg2MXa347g7vDizMLN4eG+Pv7i5evs/v79yu7S3/DV7/498Yv24eH+4ufQ3Ozu/v7+y13sRqwAAADLSURBVHjaZc/XDsFgGIBhtDrshlitmk2IrbHFqL2pvXf/+78DPokj7+Fz9qpU/9UXJIlhmPaTaQ6QPaz0mm+5gwkgovcV6GZzd5JtCQwgsxoHOvJO15kleRLAnMgHFIESUEPmawB9ngmelTtipwwfASilxOLyiV5UVUyVAfbG0cCPHig+GBkzAENHS0AstVF6bacZIOzgLmxsHbt2OecNgJC83JERmePUYq8ARGkJx6XtFsdddBQgZE2nPR6CICZhawjA4Fb/chv+399kfR+MMMDGOQAAAABJRU5ErkJggg==");
+    background-repeat: no-repeat;
+    background-position: 2px center;
+}
+
+.ace_gutter-cell.ace_warning, .ace_icon.ace_warning, .ace_icon.ace_warning_fold {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAmVBMVEX///8AAAD///8AAAAAAABPSzb/5sAAAAB/blH/73z/ulkAAAAAAAD85pkAAAAAAAACAgP/vGz/rkDerGbGrV7/pkQICAf////e0IsAAAD/oED/qTvhrnUAAAD/yHD/njcAAADuv2r/nz//oTj/p064oGf/zHAAAAA9Nir/tFIAAAD/tlTiuWf/tkIAAACynXEAAAAAAAAtIRW7zBpBAAAAM3RSTlMAABR1m7RXO8Ln31Z36zT+neXe5OzooRDfn+TZ4p3h2hTf4t3k3ucyrN1K5+Xaks52Sfs9CXgrAAAAjklEQVR42o3PbQ+CIBQFYEwboPhSYgoYunIqqLn6/z8uYdH8Vmdnu9vz4WwXgN/xTPRD2+sgOcZjsge/whXZgUaYYvT8QnuJaUrjrHUQreGczuEafQCO/SJTufTbroWsPgsllVhq3wJEk2jUSzX3CUEDJC84707djRc5MTAQxoLgupWRwW6UB5fS++NV8AbOZgnsC7BpEAAAAABJRU5ErkJggg==");
+    background-repeat: no-repeat;
+    background-position: 2px center;
+}
+
+.ace_gutter-cell.ace_info, .ace_icon.ace_info, .ace_gutter-cell.ace_hint, .ace_icon.ace_hint {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAAAAAA6mKC9AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAAJ0Uk5TAAB2k804AAAAPklEQVQY02NgIB68QuO3tiLznjAwpKTgNyDbMegwisCHZUETUZV0ZqOquBpXj2rtnpSJT1AEnnRmL2OgGgAAIKkRQap2htgAAAAASUVORK5CYII=");
+    background-repeat: no-repeat;
+    background-position: 2px center;
+}
+
+.ace_dark .ace_gutter-cell.ace_info, .ace_dark .ace_icon.ace_info, .ace_dark .ace_gutter-cell.ace_hint, .ace_dark .ace_icon.ace_hint {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAJFBMVEUAAAChoaGAgIAqKiq+vr6tra1ZWVmUlJSbm5s8PDxubm56enrdgzg3AAAAAXRSTlMAQObYZgAAAClJREFUeNpjYMAPdsMYHegyJZFQBlsUlMFVCWUYKkAZMxZAGdxlDMQBAG+TBP4B6RyJAAAAAElFTkSuQmCC");
+}
+
+.ace_icon_svg.ace_error {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAxNiI+CjxnIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSJyZWQiIHNoYXBlLXJlbmRlcmluZz0iZ2VvbWV0cmljUHJlY2lzaW9uIj4KPGNpcmNsZSBmaWxsPSJub25lIiBjeD0iOCIgY3k9IjgiIHI9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGxpbmUgeDE9IjExIiB5MT0iNSIgeDI9IjUiIHkyPSIxMSIvPgo8bGluZSB4MT0iMTEiIHkxPSIxMSIgeDI9IjUiIHkyPSI1Ii8+CjwvZz4KPC9zdmc+");
+    background-color: crimson;
+}
+.ace_icon_svg.ace_security {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAgMTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICA8ZyBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZT0iZGFya29yYW5nZSIgZmlsbD0ibm9uZSIgc2hhcGUtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdHJva2UtbGluZWpvaW4tcm91bmQiIGQ9Ik04IDE0LjgzMDdDOCAxNC44MzA3IDIgMTIuOTA0NyAyIDguMDg5OTJWMy4yNjU0OEM1LjMxIDMuMjY1NDggNy45ODk5OSAxLjM0OTE4IDcuOTg5OTkgMS4zNDkxOEM3Ljk4OTk5IDEuMzQ5MTggMTAuNjkgMy4yNjU0OCAxNCAzLjI2NTQ4VjguMDg5OTJDMTQgMTIuOTA0NyA4IDE0LjgzMDcgOCAxNC44MzA3WiIvPgogICAgICAgIDxwYXRoIGQ9Ik0yIDguMDg5OTJWMy4yNjU0OEM1LjMxIDMuMjY1NDggNy45ODk5OSAxLjM0OTE4IDcuOTg5OTkgMS4zNDkxOCIvPgogICAgICAgIDxwYXRoIGQ9Ik0xMy45OSA4LjA4OTkyVjMuMjY1NDhDMTAuNjggMy4yNjU0OCA4IDEuMzQ5MTggOCAxLjM0OTE4Ii8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0cm9rZS1saW5lam9pbi1yb3VuZCIgZD0iTTggNFY5Ii8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0cm9rZS1saW5lam9pbi1yb3VuZCIgZD0iTTggMTBWMTIiLz4KICAgIDwvZz4KPC9zdmc+");
+    background-color: crimson;
+}
+.ace_icon_svg.ace_warning {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAxNiI+CjxnIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSJkYXJrb3JhbmdlIiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+Cjxwb2x5Z29uIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHBvaW50cz0iOCAxIDE1IDE1IDEgMTUgOCAxIi8+CjxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iMC4wMSIgaGVpZ2h0PSIwLjAxIi8+CjxsaW5lIHgxPSI4IiB5MT0iNiIgeDI9IjgiIHkyPSIxMCIvPgo8L2c+Cjwvc3ZnPg==");
+    background-color: darkorange;
+}
+.ace_icon_svg.ace_info {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAxNiI+CjxnIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlPSJibHVlIiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+CjxjaXJjbGUgZmlsbD0ibm9uZSIgY3g9IjgiIGN5PSI4IiByPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjggMTEgOCA4Ii8+Cjxwb2x5bGluZSBwb2ludHM9IjkgOCA2IDgiLz4KPGxpbmUgeDE9IjEwIiB5MT0iMTEiIHgyPSI2IiB5Mj0iMTEiLz4KPHJlY3QgeD0iOCIgeT0iNSIgd2lkdGg9IjAuMDEiIGhlaWdodD0iMC4wMSIvPgo8L2c+Cjwvc3ZnPg==");
+    background-color: royalblue;
+}
+.ace_icon_svg.ace_hint {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAgMTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICA8ZyBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZT0ic2lsdmVyIiBmaWxsPSJub25lIiBzaGFwZS1yZW5kZXJpbmc9Imdlb21ldHJpY1ByZWNpc2lvbiI+CiAgICAgICAgPHBhdGggY2xhc3M9InN0cm9rZS1saW5lam9pbi1yb3VuZCIgZD0iTTYgMTRIMTAiLz4KICAgICAgICA8cGF0aCBkPSJNOCAxMUg5QzkgOS40NzAwMiAxMiA4LjU0MDAyIDEyIDUuNzYwMDJDMTIuMDIgNC40MDAwMiAxMS4zOSAzLjM2MDAyIDEwLjQzIDIuNjcwMDJDOSAxLjY0MDAyIDcuMDAwMDEgMS42NDAwMiA1LjU3MDAxIDIuNjcwMDJDNC42MTAwMSAzLjM2MDAyIDMuOTggNC40MDAwMiA0IDUuNzYwMDJDNCA4LjU0MDAyIDcuMDAwMDEgOS40NzAwMiA3LjAwMDAxIDExSDhaIi8+CiAgICA8L2c+Cjwvc3ZnPg==");
+    background-color: silver;
+}
+
+.ace_icon_svg.ace_error_fold {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAxNiIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibSAxOC45Mjk4NTEsNy44Mjk4MDc2IGMgMC4xNDYzNTMsNi4zMzc0NjA0IC02LjMyMzE0Nyw3Ljc3Nzg0NDQgLTcuNDc3OTEyLDcuNzc3ODQ0NCAtMi4xMDcyNzI2LC0wLjEyODc1IDUuMTE3Njc4LDAuMzU2MjQ5IDUuMDUxNjk4LC03Ljg3MDA2MTggLTAuNjA0NjcyLC04LjAwMzk3MzQ5IC03LjA3NzI3MDYsLTcuNTYzMTE4OSAtNC44NTczLC03LjQzMDM5NTU2IDEuNjA2LC0wLjExNTE0MjI1IDYuODk3NDg1LDEuMjYyNTQ1OTYgNy4yODM1MTQsNy41MjI2MTI5NiB6IiBmaWxsPSJjcmltc29uIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0ibSA4LjExNDc1NjIsMi4wNTI5ODI4IGMgMy4zNDkxNjk4LDAgNi4wNjQxMzI4LDIuNjc2ODYyNyA2LjA2NDEzMjgsNS45Nzg5NTMgMCwzLjMwMjExMjIgLTIuNzE0OTYzLDUuOTc4OTIwMiAtNi4wNjQxMzI4LDUuOTc4OTIwMiAtMy4zNDkxNDczLDAgLTYuMDY0MTc3MiwtMi42NzY4MDggLTYuMDY0MTc3MiwtNS45Nzg5MjAyIDAuMDA1MzksLTMuMjk5ODg2MSAyLjcxNzI2NTYsLTUuOTczNjQwOCA2LjA2NDE3NzIsLTUuOTc4OTUzIHogbSAwLC0xLjczNTgyNzE5IGMgLTQuMzIxNDgzNiwwIC03LjgyNDc0MDM4LDMuNDU0MDE4NDkgLTcuODI0NzQwMzgsNy43MTQ3ODAxOSAwLDQuMjYwNzI4MiAzLjUwMzI1Njc4LDcuNzE0NzQ1MiA3LjgyNDc0MDM4LDcuNzE0NzQ1MiA0LjMyMTQ0OTgsMCA3LjgyNDY5OTgsLTMuNDU0MDE3IDcuODI0Njk5OCwtNy43MTQ3NDUyIDAsLTIuMDQ2MDkxNCAtMC44MjQzOTIsLTQuMDA4MzY3MiAtMi4yOTE3NTYsLTUuNDU1MTc0NiBDIDEyLjE4MDIyNSwxLjEyOTk2NDggMTAuMTkwMDEzLDAuMzE3MTU1NjEgOC4xMTQ3NTYyLDAuMzE3MTU1NjEgWiBNIDYuOTM3NDU2Myw4LjI0MDU5ODUgNC42NzE4Njg1LDEwLjQ4NTg1MiA2LjAwODY4MTQsMTEuODc2NzI4IDguMzE3MDAzNSw5LjYwMDc5MTEgMTAuNjI1MzM3LDExLjg3NjcyOCAxMS45NjIxMzgsMTAuNDg1ODUyIDkuNjk2NTUwOCw4LjI0MDU5ODUgMTEuOTYyMTM4LDYuMDA2ODA2NiAxMC41NzMyNDYsNC42Mzc0MzM1IDguMzE3MDAzNSw2Ljg3MzQyOTcgNi4wNjA3NjA3LDQuNjM3NDMzNSA0LjY3MTg2ODUsNi4wMDY4MDY2IFoiIGZpbGw9ImNyaW1zb24iIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4=");
+    background-color: crimson;
+}
+.ace_icon_svg.ace_security_fold {
+    -webkit-mask-image: url("data:image/svg+xml;base64,CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTcgMTQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTEwLjAwMDEgMTMuNjk5MkMxMC4wMDAxIDEzLjY5OTIgMTEuOTI0MSAxMy40NzYzIDEzIDEyLjY5OTJDMTQuNDEzOSAxMS42NzgxIDE2IDEwLjUgMTYuMTI1MSA2LjgxMTI2VjIuNTg5ODdDMTYuMTI1MSAyLjU0NzY4IDE2LjEyMjEgMi41MDYxOSAxNi4xMTY0IDIuNDY1NTlWMS43MTQ4NUgxNS4yNDE0TDE1LjIzMDcgMS43MTQ4NEwxNC42MjUxIDEuNjk5MjJWNi44MTEyM0MxNC42MjUxIDguNTEwNjEgMTQuNjI1MSA5LjQ2NDYxIDEyLjc4MjQgMTEuNzIxQzEyLjE1ODYgMTIuNDg0OCAxMC4wMDAxIDEzLjY5OTIgMTAuMDAwMSAxMy42OTkyWiIgZmlsbD0iY3JpbXNvbiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTcuMzM2MDkgMC4zNjc0NzVDNy4wMzIxNCAwLjE1MjY1MiA2LjYyNTQ4IDAuMTUzNjE0IDYuMzIyNTMgMC4zNjk5OTdMNi4zMDg2OSAwLjM3OTU1NEM2LjI5NTUzIDAuMzg4NTg4IDYuMjczODggMC40MDMyNjYgNi4yNDQxNyAwLjQyMjc4OUM2LjE4NDcxIDAuNDYxODYgNi4wOTMyMSAwLjUyMDE3MSA1Ljk3MzEzIDAuNTkxMzczQzUuNzMyNTEgMC43MzQwNTkgNS4zNzk5IDAuOTI2ODY0IDQuOTQyNzkgMS4xMjAwOUM0LjA2MTQ0IDEuNTA5NyAyLjg3NTQxIDEuODgzNzcgMS41ODk4NCAxLjg4Mzc3SDAuNzE0ODQ0VjIuNzU4NzdWNi45ODAxNUMwLjcxNDg0NCA5LjQ5Mzc0IDIuMjg4NjYgMTEuMTk3MyAzLjcwMjU0IDEyLjIxODVDNC40MTg0NSAxMi43MzU1IDUuMTI4NzQgMTMuMTA1MyA1LjY1NzMzIDEzLjM0NTdDNS45MjI4NCAxMy40NjY0IDYuMTQ1NjYgMTMuNTU1OSA2LjMwNDY1IDEzLjYxNjFDNi4zODQyMyAxMy42NDYyIDYuNDQ4MDUgMTMuNjY5IDYuNDkzNDkgMTMuNjg0OEM2LjUxNjIyIDEzLjY5MjcgNi41MzQzOCAxMy42OTg5IDYuNTQ3NjQgMTMuNzAzM0w2LjU2MzgyIDEzLjcwODdMNi41NjkwOCAxMy43MTA0TDYuNTcwOTkgMTMuNzExTDYuODM5ODQgMTMuNzUzM0w2LjU3MjQyIDEzLjcxMTVDNi43NDYzMyAxMy43NjczIDYuOTMzMzUgMTMuNzY3MyA3LjEwNzI3IDEzLjcxMTVMNy4xMDg3IDEzLjcxMUw3LjExMDYxIDEzLjcxMDRMNy4xMTU4NyAxMy43MDg3TDcuMTMyMDUgMTMuNzAzM0M3LjE0NTMxIDEzLjY5ODkgNy4xNjM0NiAxMy42OTI3IDcuMTg2MTkgMTMuNjg0OEM3LjIzMTY0IDEzLjY2OSA3LjI5NTQ2IDEzLjY0NjIgNy4zNzUwMyAxMy42MTYxQzcuNTM0MDMgMTMuNTU1OSA3Ljc1Njg1IDEzLjQ2NjQgOC4wMjIzNiAxMy4zNDU3QzguNTUwOTUgMTMuMTA1MyA5LjI2MTIzIDEyLjczNTUgOS45NzcxNSAxMi4yMTg1QzExLjM5MSAxMS4xOTczIDEyLjk2NDggOS40OTM3NyAxMi45NjQ4IDYuOTgwMThWMi43NTg4QzEyLjk2NDggMi43MTY2IDEyLjk2MTkgMi42NzUxMSAxMi45NTYxIDIuNjM0NTFWMS44ODM3N0gxMi4wODExQzEyLjA3NzUgMS44ODM3NyAxMi4wNzQgMS44ODM3NyAxMi4wNzA0IDEuODgzNzdDMTAuNzk3OSAxLjg4MDA0IDkuNjE5NjIgMS41MTEwMiA4LjczODk0IDEuMTI0ODZDOC43MzUzNCAxLjEyMzI3IDguNzMxNzQgMS4xMjE2OCA4LjcyODE0IDEuMTIwMDlDOC4yOTEwMyAwLjkyNjg2NCA3LjkzODQyIDAuNzM0MDU5IDcuNjk3NzkgMC41OTEzNzNDNy41Nzc3MiAwLjUyMDE3MSA3LjQ4NjIyIDAuNDYxODYgNy40MjY3NiAwLjQyMjc4OUM3LjM5NzA1IDAuNDAzMjY2IDcuMzc1MzkgMC4zODg1ODggNy4zNjIyNCAwLjM3OTU1NEw3LjM0ODk2IDAuMzcwMzVDNy4zNDg5NiAwLjM3MDM1IDcuMzQ4NDcgMC4zNzAwMiA3LjM0NTYzIDAuMzc0MDU0TDcuMzM3NzkgMC4zNjg2NTlMNy4zMzYwOSAwLjM2NzQ3NVpNOC4wMzQ3MSAyLjcyNjkxQzguODYwNCAzLjA5MDYzIDkuOTYwNjYgMy40NjMwOSAxMS4yMDYxIDMuNTg5MDdWNi45ODAxNUgxMS4yMTQ4QzExLjIxNDggOC42Nzk1MyAxMC4xNjM3IDkuOTI1MDcgOC45NTI1NCAxMC43OTk4QzguMzU1OTUgMTEuMjMwNiA3Ljc1Mzc0IDExLjU0NTQgNy4yOTc5NiAxMS43NTI3QzcuMTE2NzEgMTEuODM1MSA2Ljk2MDYyIDExLjg5OTYgNi44Mzk4NCAxMS45NDY5QzYuNzE5MDYgMTEuODk5NiA2LjU2Mjk3IDExLjgzNTEgNi4zODE3MyAxMS43NTI3QzUuOTI1OTUgMTEuNTQ1NCA1LjMyMzczIDExLjIzMDYgNC43MjcxNSAxMC43OTk4QzMuNTE2MDMgOS45MjUwNyAyLjQ2NDg0IDguNjc5NTUgMi40NjQ4NCA2Ljk4MDE4VjMuNTg5MDlDMy43MTczOCAzLjQ2MjM5IDQuODIzMDggMy4wODYzOSA1LjY1MDMzIDIuNzIwNzFDNi4xNDIyOCAyLjUwMzI0IDYuNTQ0ODUgMi4yODUzNyA2LjgzMjU0IDIuMTE2MjRDNy4xMjE4MSAyLjI4NTM1IDcuNTI3IDIuNTAzNTIgOC4wMjE5NiAyLjcyMTMxQzguMDI2MiAyLjcyMzE3IDguMDMwNDUgMi43MjUwNCA4LjAzNDcxIDIuNzI2OTFaTTUuOTY0ODQgMy40MDE0N1Y3Ljc3NjQ3SDcuNzE0ODRWMy40MDE0N0g1Ljk2NDg0Wk01Ljk2NDg0IDEwLjQwMTVWOC42NTE0N0g3LjcxNDg0VjEwLjQwMTVINS45NjQ4NFoiIGZpbGw9ImNyaW1zb24iIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4=");
+    background-color: crimson;
+}
+.ace_icon_svg.ace_warning_fold {
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAyMCAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNC43NzY5IDE0LjczMzdMOC42NTE5MiAyLjQ4MzY5QzguMzI5NDYgMS44Mzg3NyA3LjQwOTEzIDEuODM4NzcgNy4wODY2NyAyLjQ4MzY5TDAuOTYxNjY5IDE0LjczMzdDMC42NzA3NzUgMTUuMzE1NSAxLjA5MzgzIDE2IDEuNzQ0MjkgMTZIMTMuOTk0M0MxNC42NDQ4IDE2IDE1LjA2NzggMTUuMzE1NSAxNC43NzY5IDE0LjczMzdaTTMuMTYwMDcgMTQuMjVMNy44NjkyOSA0LjgzMTU2TDEyLjU3ODUgMTQuMjVIMy4xNjAwN1pNOC43NDQyOSAxMS42MjVWMTMuMzc1SDYuOTk0MjlWMTEuNjI1SDguNzQ0MjlaTTYuOTk0MjkgMTAuNzVWNy4yNUg4Ljc0NDI5VjEwLjc1SDYuOTk0MjlaIiBmaWxsPSIjRUM3MjExIi8+CjxwYXRoIGQ9Ik0xMS4xOTkxIDIuOTUyMzhDMTAuODgwOSAyLjMxNDY3IDEwLjM1MzcgMS44MDUyNiA5LjcwNTUgMS41MDlMMTEuMDQxIDEuMDY5NzhDMTEuNjg4MyAwLjk0OTgxNCAxMi4zMzcgMS4yNzI2MyAxMi42MzE3IDEuODYxNDFMMTcuNjEzNiAxMS44MTYxQzE4LjM1MjcgMTMuMjkyOSAxNy41OTM4IDE1LjA4MDQgMTYuMDE4IDE1LjU3NDVDMTYuNDA0NCAxNC40NTA3IDE2LjMyMzEgMTMuMjE4OCAxNS43OTI0IDEyLjE1NTVMMTEuMTk5MSAyLjk1MjM4WiIgZmlsbD0iI0VDNzIxMSIvPgo8L3N2Zz4=");
+    background-color: darkorange;
+}
+
+.ace_scrollbar {
+    contain: strict;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+}
+
+.ace_scrollbar-inner {
+    position: absolute;
+    cursor: text;
+    left: 0;
+    top: 0;
+}
+
+.ace_scrollbar-v{
+    overflow-x: hidden;
+    overflow-y: scroll;
+    top: 0;
+}
+
+.ace_scrollbar-h {
+    overflow-x: scroll;
+    overflow-y: hidden;
+    left: 0;
+}
+
+.ace_print-margin {
+    position: absolute;
+    height: 100%;
+}
+
+.ace_text-input {
+    position: absolute;
+    z-index: 0;
+    width: 0.5em;
+    height: 1em;
+    opacity: 0;
+    background: transparent;
+    -moz-appearance: none;
+    appearance: none;
+    border: none;
+    resize: none;
+    outline: none;
+    overflow: hidden;
+    font: inherit;
+    padding: 0 1px;
+    margin: 0 -1px;
+    contain: strict;
+    -ms-user-select: text;
+    -moz-user-select: text;
+    -webkit-user-select: text;
+    user-select: text;
+    /*with `pre-line` chrome inserts &nbsp; instead of space*/
+    white-space: pre!important;
+}
+.ace_text-input.ace_composition {
+    background: transparent;
+    color: inherit;
+    z-index: 1000;
+    opacity: 1;
+}
+.ace_composition_placeholder { color: transparent }
+.ace_composition_marker { 
+    border-bottom: 1px solid;
+    position: absolute;
+    border-radius: 0;
+    margin-top: 1px;
+}
+
+[ace_nocontext=true] {
+    transform: none!important;
+    filter: none!important;
+    clip-path: none!important;
+    mask : none!important;
+    contain: none!important;
+    perspective: none!important;
+    mix-blend-mode: initial!important;
+    z-index: auto;
+}
+
+.ace_layer {
+    z-index: 1;
+    position: absolute;
+    overflow: hidden;
+    /* workaround for chrome bug https://github.com/ajaxorg/ace/issues/2312*/
+    word-wrap: normal;
+    white-space: pre;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    /* setting pointer-events: auto; on node under the mouse, which changes
+        during scroll, will break mouse wheel scrolling in Safari */
+    pointer-events: none;
+}
+
+.ace_gutter-layer {
+    position: relative;
+    width: auto;
+    text-align: right;
+    pointer-events: auto;
+    height: 1000000px;
+    contain: style size layout;
+}
+
+.ace_text-layer {
+    font: inherit !important;
+    position: absolute;
+    height: 1000000px;
+    width: 1000000px;
+    contain: style size layout;
+}
+
+.ace_text-layer > .ace_line, .ace_text-layer > .ace_line_group {
+    contain: style size layout;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+.ace_hidpi .ace_text-layer,
+.ace_hidpi .ace_gutter-layer,
+.ace_hidpi .ace_content,
+.ace_hidpi .ace_gutter {
+    contain: strict;
+}
+.ace_hidpi .ace_text-layer > .ace_line, 
+.ace_hidpi .ace_text-layer > .ace_line_group {
+    contain: strict;
+}
+
+.ace_cjk {
+    display: inline-block;
+    text-align: center;
+}
+
+.ace_cursor-layer {
+    z-index: 4;
+}
+
+.ace_cursor {
+    z-index: 4;
+    position: absolute;
+    box-sizing: border-box;
+    border-left: 2px solid;
+    /* workaround for smooth cursor repaintng whole screen in chrome */
+    transform: translatez(0);
+}
+
+.ace_multiselect .ace_cursor {
+    border-left-width: 1px;
+}
+
+.ace_slim-cursors .ace_cursor {
+    border-left-width: 1px;
+}
+
+.ace_overwrite-cursors .ace_cursor {
+    border-left-width: 0;
+    border-bottom: 1px solid;
+}
+
+.ace_hidden-cursors .ace_cursor {
+    opacity: 0.2;
+}
+
+.ace_hasPlaceholder .ace_hidden-cursors .ace_cursor {
+    opacity: 0;
+}
+
+.ace_smooth-blinking .ace_cursor {
+    transition: opacity 0.18s;
+}
+
+.ace_animate-blinking .ace_cursor {
+    animation-duration: 1000ms;
+    animation-timing-function: step-end;
+    animation-name: blink-ace-animate;
+    animation-iteration-count: infinite;
+}
+
+.ace_animate-blinking.ace_smooth-blinking .ace_cursor {
+    animation-duration: 1000ms;
+    animation-timing-function: ease-in-out;
+    animation-name: blink-ace-animate-smooth;
+}
+    
+@keyframes blink-ace-animate {
+    from, to { opacity: 1; }
+    60% { opacity: 0; }
+}
+
+@keyframes blink-ace-animate-smooth {
+    from, to { opacity: 1; }
+    45% { opacity: 1; }
+    60% { opacity: 0; }
+    85% { opacity: 0; }
+}
+
+.ace_marker-layer .ace_step, .ace_marker-layer .ace_stack {
+    position: absolute;
+    z-index: 3;
+}
+
+.ace_marker-layer .ace_selection {
+    position: absolute;
+    z-index: 5;
+}
+
+.ace_marker-layer .ace_bracket {
+    position: absolute;
+    z-index: 6;
+}
+
+.ace_marker-layer .ace_error_bracket {
+    position: absolute;
+    border-bottom: 1px solid #DE5555;
+    border-radius: 0;
+}
+
+.ace_marker-layer .ace_active-line {
+    position: absolute;
+    z-index: 2;
+}
+
+.ace_marker-layer .ace_selected-word {
+    position: absolute;
+    z-index: 4;
+    box-sizing: border-box;
+}
+
+.ace_line .ace_fold {
+    box-sizing: border-box;
+
+    display: inline-block;
+    height: 11px;
+    margin-top: -2px;
+    vertical-align: middle;
+
+    background-image:
+        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAJCAYAAADU6McMAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAJpJREFUeNpi/P//PwOlgAXGYGRklAVSokD8GmjwY1wasKljQpYACtpCFeADcHVQfQyMQAwzwAZI3wJKvCLkfKBaMSClBlR7BOQikCFGQEErIH0VqkabiGCAqwUadAzZJRxQr/0gwiXIal8zQQPnNVTgJ1TdawL0T5gBIP1MUJNhBv2HKoQHHjqNrA4WO4zY0glyNKLT2KIfIMAAQsdgGiXvgnYAAAAASUVORK5CYII="),
+        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAA3CAYAAADNNiA5AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAACJJREFUeNpi+P//fxgTAwPDBxDxD078RSX+YeEyDFMCIMAAI3INmXiwf2YAAAAASUVORK5CYII=");
+    background-repeat: no-repeat, repeat-x;
+    background-position: center center, top left;
+    color: transparent;
+
+    border: 1px solid black;
+    border-radius: 2px;
+
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.ace_dark .ace_fold {
+}
+
+.ace_fold:hover{
+    background-image:
+        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAJCAYAAADU6McMAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAJpJREFUeNpi/P//PwOlgAXGYGRklAVSokD8GmjwY1wasKljQpYACtpCFeADcHVQfQyMQAwzwAZI3wJKvCLkfKBaMSClBlR7BOQikCFGQEErIH0VqkabiGCAqwUadAzZJRxQr/0gwiXIal8zQQPnNVTgJ1TdawL0T5gBIP1MUJNhBv2HKoQHHjqNrA4WO4zY0glyNKLT2KIfIMAAQsdgGiXvgnYAAAAASUVORK5CYII="),
+        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAA3CAYAAADNNiA5AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAACBJREFUeNpi+P//fz4TAwPDZxDxD5X4i5fLMEwJgAADAEPVDbjNw87ZAAAAAElFTkSuQmCC");
+}
+
+.ace_tooltip {
+    background-color: #f5f5f5;
+    border: 1px solid gray;
+    border-radius: 1px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    color: black;
+    padding: 3px 4px;
+    position: absolute;
+    z-index: 999999;
+    box-sizing: border-box;
+    cursor: default;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: normal;
+    font-style: normal;
+    font-weight: normal;
+    letter-spacing: normal;
+    pointer-events: none;
+    overflow: auto;
+    max-width: min(33em, 66vw);
+    overscroll-behavior: contain;
+}
+.ace_tooltip pre {
+    white-space: pre-wrap;
+}
+
+.ace_tooltip.ace_dark {
+    background-color: #636363;
+    color: #fff;
+}
+
+.ace_tooltip:focus {
+    outline: 1px solid #5E9ED6;
+}
+
+.ace_icon {
+    display: inline-block;
+    width: 18px;
+    vertical-align: top;
+}
+
+.ace_icon_svg {
+    display: inline-block;
+    width: 12px;
+    vertical-align: top;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: 12px;
+    -webkit-mask-position: center;
+}
+
+.ace_folding-enabled > .ace_gutter-cell, .ace_folding-enabled > .ace_gutter-cell_svg-icons {
+    padding-right: 13px;
+}
+
+.ace_fold-widget, .ace_custom-widget {
+    box-sizing: border-box;
+
+    margin: 0 -12px 0 1px;
+    display: none;
+    width: 11px;
+    vertical-align: top;
+
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAANElEQVR42mWKsQ0AMAzC8ixLlrzQjzmBiEjp0A6WwBCSPgKAXoLkqSot7nN3yMwR7pZ32NzpKkVoDBUxKAAAAABJRU5ErkJggg==");
+    background-repeat: no-repeat;
+    background-position: center;
+
+    border-radius: 3px;
+    
+    border: 1px solid transparent;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.ace_custom-widget {
+    background: none;
+}
+
+.ace_folding-enabled .ace_fold-widget {
+    display: inline-block;   
+}
+
+.ace_fold-widget.ace_end {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAANElEQVR42m3HwQkAMAhD0YzsRchFKI7sAikeWkrxwScEB0nh5e7KTPWimZki4tYfVbX+MNl4pyZXejUO1QAAAABJRU5ErkJggg==");
+}
+
+.ace_fold-widget.ace_closed {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAGCAYAAAAG5SQMAAAAOUlEQVR42jXKwQkAMAgDwKwqKD4EwQ26sSOkVWjgIIHAzPiCgaqiqnJHZnKICBERHN194O5b9vbLuAVRL+l0YWnZAAAAAElFTkSuQmCCXA==");
+}
+
+.ace_fold-widget:hover {
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.ace_fold-widget:active {
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    background-color: rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+/**
+ * Dark version for fold widgets
+ */
+.ace_dark .ace_fold-widget {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHklEQVQIW2P4//8/AzoGEQ7oGCaLLAhWiSwB146BAQCSTPYocqT0AAAAAElFTkSuQmCC");
+}
+.ace_dark .ace_fold-widget.ace_end {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAH0lEQVQIW2P4//8/AxQ7wNjIAjDMgC4AxjCVKBirIAAF0kz2rlhxpAAAAABJRU5ErkJggg==");
+}
+.ace_dark .ace_fold-widget.ace_closed {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAFCAYAAACAcVaiAAAAHElEQVQIW2P4//+/AxAzgDADlOOAznHAKgPWAwARji8UIDTfQQAAAABJRU5ErkJggg==");
+}
+.ace_dark .ace_fold-widget:hover {
+    box-shadow: 0 1px 1px rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.ace_dark .ace_fold-widget:active {
+    box-shadow: 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.ace_inline_button {
+    border: 1px solid lightgray;
+    display: inline-block;
+    margin: -1px 8px;
+    padding: 0 5px;
+    pointer-events: auto;
+    cursor: pointer;
+}
+.ace_inline_button:hover {
+    border-color: gray;
+    background: rgba(200,200,200,0.2);
+    display: inline-block;
+    pointer-events: auto;
+}
+
+.ace_fold-widget.ace_invalid {
+    background-color: #FFB4B4;
+    border-color: #DE5555;
+}
+
+.ace_fade-fold-widgets .ace_fold-widget {
+    transition: opacity 0.4s ease 0.05s;
+    opacity: 0;
+}
+
+.ace_fade-fold-widgets:hover .ace_fold-widget {
+    transition: opacity 0.05s ease 0.05s;
+    opacity:1;
+}
+
+.ace_underline {
+    text-decoration: underline;
+}
+
+.ace_bold {
+    font-weight: bold;
+}
+
+.ace_nobold .ace_bold {
+    font-weight: normal;
+}
+
+.ace_italic {
+    font-style: italic;
+}
+
+
+.ace_error-marker {
+    background-color: rgba(255, 0, 0,0.2);
+    position: absolute;
+    z-index: 9;
+}
+
+.ace_highlight-marker {
+    background-color: rgba(255, 255, 0,0.2);
+    position: absolute;
+    z-index: 8;
+}
+
+.ace_mobile-menu {
+    position: absolute;
+    line-height: 1.5;
+    border-radius: 4px;
+    -ms-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    background: white;
+    box-shadow: 1px 3px 2px grey;
+    border: 1px solid #dcdcdc;
+    color: black;
+}
+.ace_dark > .ace_mobile-menu {
+    background: #333;
+    color: #ccc;
+    box-shadow: 1px 3px 2px grey;
+    border: 1px solid #444;
+
+}
+.ace_mobile-button {
+    padding: 2px;
+    cursor: pointer;
+    overflow: hidden;
+}
+.ace_mobile-button:hover {
+    background-color: #eee;
+    opacity:1;
+}
+.ace_mobile-button:active {
+    background-color: #ddd;
+}
+
+.ace_placeholder {
+    position: relative;
+    font-family: arial;
+    transform: scale(0.9);
+    transform-origin: left;
+    white-space: pre;
+    opacity: 0.7;
+    margin: 0 10px;
+    z-index: 1;
+}
+
+.ace_ghost_text {
+    opacity: 0.5;
+    font-style: italic;
+}
+
+.ace_ghost_text_container > div {
+    white-space: pre;
+}
+
+.ghost_text_line_wrapped::after {
+    content: "↩";
+    position: absolute;
+}
+
+.ace_lineWidgetContainer.ace_ghost_text {
+    margin: 0px 4px
+}
+
+.ace_screenreader-only {
+    position:absolute;
+    left:-10000px;
+    top:auto;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+}
+
+.ace_hidden_token {
+    display: none;
+}
+/*# sourceURL=ace/css/ace_editor.css */</style><style id="ace_scrollbar.css">.ace_editor>.ace_sb-v div, .ace_editor>.ace_sb-h div{
+  position: absolute;
+  background: rgba(128, 128, 128, 0.6);
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  border: 1px solid #bbb;
+  border-radius: 2px;
+  z-index: 8;
+}
+.ace_editor>.ace_sb-v, .ace_editor>.ace_sb-h {
+  position: absolute;
+  z-index: 6;
+  background: none;
+  overflow: hidden!important;
+}
+.ace_editor>.ace_sb-v {
+  z-index: 6;
+  right: 0;
+  top: 0;
+  width: 12px;
+}
+.ace_editor>.ace_sb-v div {
+  z-index: 8;
+  right: 0;
+  width: 100%;
+}
+.ace_editor>.ace_sb-h {
+  bottom: 0;
+  left: 0;
+  height: 12px;
+}
+.ace_editor>.ace_sb-h div {
+  bottom: 0;
+  height: 100%;
+}
+.ace_editor>.ace_sb_grabbed {
+  z-index: 8;
+  background: #000;
+}
+/*# sourceURL=ace/css/ace_scrollbar.css */</style>
+        
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>IA_Activa (False)</title>
+        <link type="image/x-icon" rel="shortcut icon" href="https://gstc3.odoo.com/web/static/img/favicon.ico">
+        <script id="web.layout.odooscript" type="text/javascript">
+            var odoo = {
+                csrf_token: "d8e1c59017908958a38fb03f76d8c36d19a61aedo1809362608",
+                debug: "assets,tests",
+            };
+        </script>
+        
+            <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+            <meta name="theme-color" content="#242733">
+        <link rel="manifest" href="https://gstc3.odoo.com/web/manifest.webmanifest" crossorigin="use-credentials">
+            <link rel="apple-touch-icon" href="https://gstc3.odoo.com/web/static/img/odoo-icon-ios.png">
+            <script type="text/javascript">
+                // Block to avoid leaking variables in the script scope
+                {
+                    odoo.__session_info__ = {"uid": 2, "device_salt": false, "is_system": true, "is_admin": true, "is_public": false, "is_internal_user": true, "user_context": {"lang": "es_ES", "tz": "America/Mexico_City", "uid": 2}, "db": "gstc3", "registry_hash": "63958129e32d5158525eb63f1cf7567b8decb8df74ec8a365515210202461f3e", "user_settings": {"id": 1, "embedded_actions_config_ids": {}, "homemenu_config": false, "color_scheme": "system", "push_to_talk_key": false, "use_push_to_talk": false, "voice_active_duration": 200, "channel_notifications": false, "user_id": {"id": 2}}, "server_version": "saas~19.2+e", "server_version_info": ["saas~19", 2, 0, "final", 0, "e"], "support_url": "https://www.odoo.com/help", "name": "Leo Vazquez", "username": "vazquezleo260@gmail.com", "quick_login": true, "partner_write_date": "2026-05-03 16:34:57", "partner_display_name": "Leo Vazquez", "partner_id": 3, "web.base.url": "https://gstc3.odoo.com", "active_ids_limit": 20000, "profile_session": null, "profile_collectors": null, "profile_params": null, "max_file_upload_size": 134217728, "home_action_id": false, "currencies": {"33": {"name": "MXN", "symbol": "$", "position": "before", "digits": [69, 2]}}, "bundle_params": {"lang": "es_ES", "debug": "assets,tests"}, "test_mode": false, "view_info": {"list": {"display_name": "Lista", "icon": "oi oi-view-list", "multi_record": true}, "form": {"display_name": "Formulario", "icon": "fa fa-address-card", "multi_record": false}, "graph": {"display_name": "Gr\u00e1fica", "icon": "fa fa-area-chart", "multi_record": true}, "pivot": {"display_name": "Tabla din\u00e1mica", "icon": "oi oi-view-pivot", "multi_record": true}, "calendar": {"display_name": "Calendario", "icon": "fa fa-calendar", "multi_record": true}, "kanban": {"display_name": "Kanban", "icon": "oi oi-view-kanban", "multi_record": true}, "search": {"display_name": "Buscar", "icon": "oi oi-search", "multi_record": true}, "cohort": {"display_name": "Cohorte", "icon": "oi oi-view-cohort", "multi_record": true}, "gantt": {"display_name": "Gantt", "icon": "fa fa-tasks", "multi_record": true}, "grid": {"display_name": "Cuadr\u00edcula", "icon": "fa fa-th", "multi_record": true}, "hierarchy": {"display_name": "Jerarqu\u00eda", "icon": "fa fa-share-alt fa-rotate-90", "multi_record": true}, "map": {"display_name": "Mapa", "icon": "fa fa-map-marker", "multi_record": true}, "activity": {"display_name": "Actividad", "icon": "fa fa-clock-o", "multi_record": true}}, "groups": {"base.group_allow_export": true}, "user_companies": {"current_company": 1, "allowed_companies": {"1": {"id": 1, "name": "GSTC", "sequence": 10, "child_ids": [], "parent_id": false, "currency_id": 33}}, "disallowed_ancestor_companies": {}}, "show_effect": true, "websocket_worker_version": "19.0-2", "tour_enabled": true, "current_tour": {"custom": false, "name": "crm_tour", "url": "/odoo", "steps": [], "rainbowManMessage": "\u003cp\u003e\u00a1Felicidades! Este tipo de oportunidades no se ven diario, mucha suerte. :)\u003c/p\u003e"}, "warning": "admin", "expiration_date": "2026-05-19 16:16:43", "expiration_reason": "trial", "map_box_token": false, "storeData": {"Store": {"action_discuss_id": 124, "channel_types_with_seen_infos": ["chat", "group"], "hasCannedResponses": true, "hasGifPickerFeature": false, "hasLinkPreviewFeature": true, "hasMessageTranslationFeature": false, "internalUserGroupId": 1, "mt_comment": 1, "mt_note": 2, "odoobot": 2, "self_user": 2, "settings": {"id": 1, "embedded_actions_config_ids": {}, "homemenu_config": false, "color_scheme": "system", "push_to_talk_key": false, "use_push_to_talk": false, "voice_active_duration": 200, "channel_notifications": false, "user_id": {"id": 2}}}, "res.partner": [{"active": false, "avatar_128_access_token": "b91f5b7c7c9e2889a1a3f3c82baf011e6721d3bf4c5723ecaef2f764d783a762o0x6a1a5451", "email": "vazquezleo260@gmail.com", "id": 2, "im_status": "bot", "im_status_access_token": "439eb29fedebfdcee5e4a116ac9aa9724cefe93af7ed0612ca311dfc655b5560o0x6a19c975", "is_company": false, "main_user_id": 1, "name": "OdooBot", "tz": false, "write_date": "2026-05-03 16:34:57"}, {"active": true, "avatar_128_access_token": "b7024dd7b8d71e1f7c5f85b3abf11746cae1d87e36bc24736e71dfe21e5eaaf5o0x6a1a5578", "id": 3, "im_status": "online", "im_status_access_token": "4bc897338f4419d00c727f17329f586ace597278ecdb46d4bb4c1d28598966b0o0x6a19ca89", "main_user_id": 2, "name": "Leo Vazquez", "tz": "America/Mexico_City", "write_date": "2026-05-03 16:34:57"}], "res.users": [{"active": false, "employee_ids": [], "id": 1, "partner_id": 2, "share": false}, {"employee_ids": [], "id": 2, "is_admin": true, "notification_type": "email", "partner_id": 3, "share": false, "signature": ["markup", "\u003cdiv\u003eAdministrator\u003c/div\u003e"]}]}, "ai_session_identifier": "bbbe83e06e0e4d2bbbeaf180b57e1c60", "ocn_token_key": false, "fcm_project_id": "", "inbox_action": 124, "iap_company_enrich": false, "odoo_website_url": "https://www.odoo.com", "website_bypass_domain_redirect": false, "can_insert_in_spreadsheet": true, "dbuuid": "95f40819-c597-40c8-b90d-3edaac5d0561", "multi_lang": false, "browser_cache_secret": "5b289a7dad765f2d0022977751dd6066fb29cb138d01bbb9b2a6f01dc20bf358"};
+                    const { user_context } = odoo.__session_info__;
+                    const lang = new URLSearchParams(document.location.search).get("lang");
+                    let menuURL = "/web/webclient/load_menus";
+                    if (lang) {
+                        user_context.lang = lang;
+                        menuURL += `&lang=${lang}`;
+                    }
+                    odoo.reloadMenus = () => fetch(menuURL, { cache: "no-store" }).then(res => res.json());
+                    odoo.loadMenusPromise = odoo.reloadMenus();
+                }
+            </script>
+            <link type="text/css" rel="stylesheet" href="./IA_Activa (False)_files/web.assets_web_print.css" media="print">
+            <script type="text/javascript" src="./IA_Activa (False)_files/web.assets_web.js.descarga" onerror="__odooAssetError=1"></script><meta name="chrome" content="nointentdetection">
+
+                <link type="text/css" rel="stylesheet" href="./IA_Activa (False)_files/web.assets_web_dark.css" media="screen">
+                <script type="text/javascript" defer="defer" src="./IA_Activa (False)_files/web.assets_tests.js.descarga" onerror="__odooAssetError=1"></script>
+            
+        
+    <script src="./IA_Activa (False)_files/web_tour.interactive.js.descarga" type="text/javascript"></script><script src="./IA_Activa (False)_files/stacktrace.js.descarga" type="text/javascript"></script><script src="./IA_Activa (False)_files/web.ace_lib.js.descarga" type="text/javascript"></script></head>
+    <body class="o_web_client o_debug">
+        
+    
+<header class="o_navbar"><!-- From file: /web_enterprise/static/src/webclient/navbar/navbar.xml ; expr="//nav" ; position="attributes" --><nav class="o_main_navbar d-print-none" data-command-category="disabled"><!-- From file: /web_enterprise/static/src/webclient/navbar/navbar.xml ; expr="//t[@t-call='web.NavBar.AppsMenu']" ; position="replace" --><a href="https://gstc3.odoo.com/odoo" class="o_menu_toggle border-0 hasImage hasFaIcon" title="Menú de inicio" aria-label="Menú de inicio" data-hotkey="h"><svg xmlns="http://www.w3.org/2000/svg" class="o_menu_toggle_icon pe-none" width="14px" height="14px" viewBox="0 0 14 14"><g xmlns="http://www.w3.org/2000/svg" fill="currentColor" id="o_menu_toggle_row_0"><rect xmlns="http://www.w3.org/2000/svg" width="3" height="3" x="0" y="0"></rect><rect xmlns="http://www.w3.org/2000/svg" width="3" height="3" x="5" y="0"></rect><rect xmlns="http://www.w3.org/2000/svg" width="3" height="3" x="10" y="0"></rect></g><g xmlns="http://www.w3.org/2000/svg" fill="currentColor" id="o_menu_toggle_row_1"><rect xmlns="http://www.w3.org/2000/svg" width="3" height="3" x="0" y="5"></rect><rect xmlns="http://www.w3.org/2000/svg" width="3" height="3" x="5" y="5"></rect><rect xmlns="http://www.w3.org/2000/svg" width="3" height="3" x="10" y="5"></rect></g><g xmlns="http://www.w3.org/2000/svg" fill="currentColor" id="o_menu_toggle_row_2"><rect xmlns="http://www.w3.org/2000/svg" width="3" height="3" x="0" y="10"></rect><rect xmlns="http://www.w3.org/2000/svg" width="3" height="3" x="5" y="10"></rect><rect xmlns="http://www.w3.org/2000/svg" width="3" height="3" x="10" y="10"></rect></g></svg><img class="o_menu_brand_icon d-inline position-absolute start-0 h-100 ps-1 ms-2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAekSURBVHgB7ZzbbxR1FMfPmZ1uW0Qtmhgfp4qXGB/A64uRxQgID1DQNx/Y6gP4QouPBmGL8mqLL+CL3foHQA1GuSgUE2OMhkBCohJNNyQoEDU14bLdyxzP2ba4tDDtzM7lDPw+yXSX3emQ/r5zfp/f/OYCYDAYDAaDwWAwGAzxgpBS9vV8kEMLNgNZOQBy3t56Uj4+zX9SCeswYq87OgopJHWBSBAW4iABLGv+fDqQG/AfNg6Wtd1edeRzSBE2pIR9PQUH0R7mtzlawPq8Tje47mjt6Kpipp4ZwLWHS5AC1FfIcE+hq2LZfURQ8FpvdoXMwcIhu2bt1R6MBYrZ//qevjLa4/OFsSBc6q9b9eO1I6s3g2JUVsjtPOHFvBXShGa/qHKIX08ERbNfVFTIQj3hhZ8KmYMivyTukFA9ERRFfkmsQoJ4wouWKqSJpP0Su0Pi8kRQkvZLbBUShie8CKtC5hCzX2JxiApPBCVmv0RaIWF7wovIKqSJOPwSiUO0eyIocfgl1AqJ2hNexFEhc4jAL6E5JNWeCEoEfmm5QuL0hBeJVEgTYfmlpQr5ZNOHg4h4IukwNCB+IfZL9djqj6AFAgeyf9OeYe6e+sFwMy5tZ+l/CgEJFAhXxi4gyoPhlvCOmi8fXhNoZ/UdiAxpXVMZ84EZdHfSwVwX+CRAhVg5Fpjv/+guZEllke17x/UdCKKl+hSoJnj0+TL4xHcgZkTlA/LfVv4rxHRXfojDIcnCFToBSEUit7dOuLydaku2HtyBbWuOoX2tuoQQlpMLveTSCK83ASkjNRfKcRQlIGuoA6ojvQcLt2xo3Dgmn5+eXoqVr1bJx3ne7XZxZTuQAtQHIhVhEQxsGX1/CHySXXtMXoqVL18t8nb60QY+fkLVXa7yLkuqorZ8y+gO32E0k133NdTRHqrV7Wc4mBIoRm0g3MWcJqqvfGe0UIIQ6Fx7WF7G627mFZjq0lSiNBAquVTbGFYYM8yEUnMzm7RWirpAxBlhVsZsbqoUhaMwdYGIwKMKYwYJJUO1carBblCGskCo1KrAF4qIHjI4pK3rUhUIUqYAMeISH14SfQyKUBMIj6omtoy+NwIx0t5ek6WoySVqAiGk2G/SxJVjUCnbE24d1NwnoqdC3MwYJAByefCS7BUSTSjqsugMJIHbWNQcKKqZy2qDagkSoG1RVV5KtUobaEBNhfSOFhIRq3iEwzBS1wIpu/hYTSByXTAkwVgO7GxVzZS8mkCq0OZAAlSvtcnigBLUBFKHejIXT1iNRc2FG3qGvRau4G4LYsfiEbdFK0AJegIh7IGYr2ihEzn5CYiwAZSgZ+qEw6iAnYcYqZb52MPFvKbz7KqGvTyf1VfOPwFxQG8uBbhwTbqrnaAINYE8bF+EN+476PDb/ut5B6KECjmYbM+g+/1ffe6hPxwavwJaSDwQCeK1xUd4OQqLrSsik138cXdUoUgY5dJFIBe7+YTIIFytgfvD3+AevwTE75MmsUCk8V9a9F0jiIftS81fdSFmj0MEocyEIdtGdL+56bvLZXAPXWiEk2QwsQeSxQos6zgD6+/9ApZmf7/dao6FbQcgxFCaw7CwLtt2brked18SDJ39N5FgYg3kqfaf2RMHGoFIMF7wYHTZTKW0KnoR+OT5P+UG10e4Mo7Ltuf7HffsxFQ3FrNfYpl+F0+80PkTPJD5B3zicCinOJ3d5d7Hh3jvoezwuQX9IhX4R8mBMk/sT1p8pIHQx2GInxY+xJ32C3C1WE/fD9i9GKIm0kAkgBc6f5ztCL90sejlztZtvAxwMCOIJAeSJFO1PBMFWCw1ViTu3nhOjKdhACrnCdugJo3fw4Hu5HUdCMp0MHh5ElCCuSe6ZotkyzOekC4qRBw+uSeP6xjkRc6/y2lXOctY4pCmzmdQRQJwoHFTEa6oYHZDmPezSPcli1RKVMGEukUJQkKQZT5HtEAXEeZJbjPgnmgSsje+mMSp9yKLKM9zNILhUZk1HUyY+A5ELvW81V4nIyapisaxxN2AdGMsfuBwPPzi+0yk70Bw6srx3My/RdgSRIueSC/N4n/xQcCHOv7/Dsn3xRP+K4ToJCLmZg7s7togZiPB8DC5yS887LCK4BPfgZShPvR8xy/bnus4tQQMc7gh/kcXT2Sffehb8EmgpwGV80v7+YzSIBhuB3ckMNBZPDcAPgn8eKbrvY8Po4x0DLORMEY4jF4IQOCpk87hc70ukdw6cCc9xa9V5GB1b9AwhJYfYHY1/2hPBjNyJO2Esb2UQgh0mnfQdzuLv41BC4TWgNfzj+V59CVn37rh7kF6hwmOY6Cj+OteCIFQ9+jr+Scdgnofz+X1wZ1fLQ1xd0BlL8+lhXYpaiSNJsHwBPYuntnYDHdeMOKJMYLqW53FUglCJtLGusP8EponvIilkVLul9A94UVse21K/RKJJ7yIvWFS4pdIPeFFYg2i1C+xeMKLxBtCiV9i9YQXKvbMhP0Suye8UNWHx+yXxDzhhUqpRuyXxD3hherhZ8h+UeMJL9QfD4TkF1We8CI10xkB/aLSE16kbn5pgX5R7QkvUjvh1/AL4Hpuewdw+uJpghIHMeYCfZa2IAwGg8FgMBgMBoMhKf4De32ommx0ch4AAAAASUVORK5CYII=" alt="Ajustes"><span class="o_menu_brand d-flex ms-3 pe-0">Ajustes</span></a><!-- From file: /web_enterprise/static/src/webclient/navbar/navbar.xml ; expr="//DropdownItem[@t-esc='currentApp.name']" ; position="replace" --><div class="o_navbar_breadcrumbs d-contents"></div><div class="o_menu_sections d-flex flex-grow-1 flex-shrink-1 w-0" role="menu"><a class="o-dropdown-item dropdown-item o-navigable o_nav_entry" role="menuitem" tabindex="0" href="https://gstc3.odoo.com/odoo/settings" data-hotkey="1" data-menu-xmlid="base_setup.menu_config" data-section="69">Opciones generales</a><!-- From file: /web_enterprise/static/src/webclient/navbar/navbar.xml ; expr="//Dropdown/button" ; position="attributes" --><button data-available-offline="" class="fw-normal o-dropdown dropdown-toggle dropdown" data-hotkey="2" data-menu-xmlid="base.menu_users" aria-expanded="false"><span data-section="3">Usuarios y compañías</span></button><!-- From file: /web_enterprise/static/src/webclient/navbar/navbar.xml ; expr="//Dropdown/button" ; position="attributes" --><button data-available-offline="" class="fw-normal o-dropdown dropdown-toggle dropdown" data-hotkey="3" data-menu-xmlid="base.menu_translation" aria-expanded="false"><span data-section="4">Traducciones</span></button><!-- From file: /web_enterprise/static/src/webclient/navbar/navbar.xml ; expr="//Dropdown/button" ; position="attributes" --><button data-available-offline="" class="fw-normal o-dropdown dropdown-toggle dropdown" data-hotkey="4" data-menu-xmlid="gamification.gamification_menu" aria-expanded="false"><span data-section="184">Herramientas de ludificación</span></button><!-- From file: /web_enterprise/static/src/webclient/navbar/navbar.xml ; expr="//Dropdown/button" ; position="attributes" --><button data-available-offline="" class="fw-normal o-dropdown dropdown-toggle dropdown" data-hotkey="5" data-menu-xmlid="base.menu_custom" aria-expanded="false"><span data-section="8">Técnico</span></button></div><!-- From file: /website/static/src/components/navbar/navbar.xml ; expr="//div[hasclass('o_menu_systray')]" ; position="attributes" --><div class="o_menu_systray d-flex flex-shrink-0 ms-auto bg-inherit" role="menu"><div></div><div></div><div class="dropdown"></div><div></div><div></div><div class="o_debug_manager"><button class="o-dropdown--narrow o-dropdown dropdown-toggle dropdown" aria-expanded="false"><i class="fa fa-bug" role="img" aria-label="Abrir las herramientas de desarrollador"></i></button></div><div></div><div></div><button class="btn d-flex justify-content-center align-items-center o_nav_entry" title="Preguntar a la IA"><img class="ai-systray-icon" src="./IA_Activa (False)_files/icon.png" alt="IA"></button><div></div><!-- From file: /mail/static/src/core/web/messaging_menu_patch.xml ; expr="//*[@t-name='mail.MessagingMenu']" ; position="inside" --><button class="o-mail-DiscussSystray-class o-dropdown dropdown-toggle dropdown" aria-expanded="false"><i class="fa fa-lg fa-comments" role="img" aria-label="Mensajes"></i><span class="o-mail-MessagingMenu-counter badge rounded-pill">3</span></button><div></div><button aria-expanded="false" class="o-dropdown dropdown-toggle dropdown"><i class="fa fa-lg fa-clock-o" role="img" aria-label="Actividades"></i></button><div></div><button title="Alternar Studio" aria-label="Alternar Studio" class="o_nav_entry o_web_studio_navbar_item d-none d-md-flex"><i class="oi oi-studio" role="img"></i></button><div></div><button data-hotkey="shift+u" class="o_switch_company_menu d-none d-md-flex o-dropdown dropdown-toggle dropdown" disabled="" title="GSTC" aria-expanded="false"><i class="fa fa-building d-lg-none"></i><span class="oe_topbar_name d-none d-lg-block text-truncate">GSTC</span></button><div></div><button class="o_mobile_menu_toggle o_nav_entry o-no-caret d-md-none border-0 pe-3" title="Mostrar menú" aria-label="Mostrar menú"><!-- From file: /mail/static/src/discuss/core/web/burger_menu_patch.xml ; expr="//img[hasclass('o_burger_menu_avatar')]" ; position="replace" --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="o-mail-DiscussAvatar overflow-visible" width="26" height="26"><mask width="1000" height="1000" id="mail.DiscussAvatar.0"><rect x="0" y="0" height="100%" width="100%" fill="white"></rect><rect xmlns="http://www.w3.org/2000/svg" color="black" x="0" y="0" rx="8" ry="8" width="16" height="16" transform="translate(19, 19) "></rect></mask><foreignobject x="0" y="0" width="32" height="32" mask="url(#mail.DiscussAvatar.0)"><img alt="" class="w-100 h-100 object-fit-cover rounded" src="./IA_Activa (False)_files/Leo Vazquez.svg"></foreignobject><g xmlns="http://www.w3.org/2000/svg" transform="translate(21, 20) "><svg width="25" height="15" viewBox="0 0 25 15"><foreignobject x="0" y="0" width="25" height="15"><i role="img" class="o-mail-ImStatus d-flex text-success o-fs-small rounded-circle bg-transparent fa fa-circle" style="" title="Usuario está conectado" aria-label="Usuario está conectado"></i></foreignobject></svg></g></svg></button><div></div><button class="o_user_menu d-none d-md-flex py-1 py-lg-0 o-dropdown dropdown-toggle dropdown" aria-expanded="false"><!-- From file: /mail/static/src/discuss/core/web/user_menu_patch.xml ; expr="//img[hasclass('o_user_avatar')]" ; position="replace" --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="o-mail-DiscussAvatar overflow-visible" width="26" height="26"><mask width="1000" height="1000" id="mail.DiscussAvatar.1"><rect x="0" y="0" height="100%" width="100%" fill="white"></rect><rect xmlns="http://www.w3.org/2000/svg" color="black" x="0" y="0" rx="8" ry="8" width="16" height="16" transform="translate(19, 19) "></rect></mask><foreignobject x="0" y="0" width="32" height="32" mask="url(#mail.DiscussAvatar.1)"><img alt="" class="w-100 h-100 object-fit-cover rounded" src="./IA_Activa (False)_files/Leo Vazquez.svg"></foreignobject><g xmlns="http://www.w3.org/2000/svg" transform="translate(21, 20) "><svg width="25" height="15" viewBox="0 0 25 15"><foreignobject x="0" y="0" width="25" height="15"><i role="img" class="o-mail-ImStatus d-flex text-success o-fs-small rounded-circle bg-transparent fa fa-circle" style="" title="Usuario está conectado" aria-label="Usuario está conectado"></i></foreignobject></svg></g></svg><small class="oe_topbar_name d-none ms-2 text-start smaller lh-1 text-truncate d-lg-inline-block" style="max-width: 200px">Leo Vazquez<mark class="d-block font-monospace text-truncate"><i class="fa fa-database oi-small me-1"></i>gstc3</mark></small></button></div></nav></header><div class="o_action_manager"><div class="o_form_view o_view_controller o_action"><div class="o_form_view_container"><div class="o_control_panel d-flex flex-column gap-3 px-3 pt-2 pb-3" data-command-category="actions"><div class="o_control_panel_main d-flex flex-wrap flex-lg-nowrap justify-content-between align-items-lg-start gap-2 gap-lg-3 flex-grow-1"><div class="o_control_panel_breadcrumbs d-flex align-items-center gap-1 order-0 h-lg-100"><div class="o_control_panel_main_buttons d-flex gap-1 d-empty-none d-print-none"><button type="button" class="btn btn-outline-primary o_form_button_create" data-hotkey="c">Nuevo</button></div><div class="o_breadcrumb d-flex flex-row flex-md-column align-self-stretch justify-content-between min-w-0"><ol class="breadcrumb flex-nowrap text-nowrap lh-sm"><li class="breadcrumb-item d-inline-flex min-w-0 o_back_button" data-hotkey="b"><a class="fw-bold text-truncate" href="https://gstc3.odoo.com/odoo/action-21" data-tooltip="Back to &quot;Campos&quot;">Campos</a></li></ol><div class="d-flex gap-1 text-truncate"><div class="o_last_breadcrumb_item active d-flex gap-2 align-items-center min-w-0 lh-sm"><span class="min-w-0 text-truncate">IA_Activa (False)</span></div><div class="o_control_panel_breadcrumbs_actions d-inline-flex d-print-none"><!-- From file: /web/static/src/views/form/form_cog_menu/form_cog_menu.xml ; expr="//div[hasclass('o_cp_action_menus')]" ; position="attributes" --></div></div></div><div class="o_form_status_indicator d-md-flex align-items-center align-self-md-end me-auto o_form_status_indicator_new_record"><div class="o_form_status_indicator_buttons d-flex"><button type="button" class="o_form_button_save btn btn-light border-0 px-1 py-0 lh-sm" data-hotkey="s" data-tooltip="Guardar manualmente" aria-label="Guardar manualmente" title=""><i class="fa fa-cloud-upload fa-fw"></i></button><button type="button" class="o_form_button_cancel btn btn-light border-0 px-1 py-0 lh-sm" data-hotkey="j" data-tooltip="Descartar todos los cambios" aria-label="Descartar todos los cambios"><i class="fa fa-times fa-fw"></i></button></div></div><div class="me-auto"></div></div><div class="o_control_panel_actions d-empty-none d-flex align-items-center justify-content-start justify-content-lg-around order-2 order-lg-1 w-100 mw-100 w-lg-auto"></div><div class="o_control_panel_navigation d-flex flex-wrap flex-md-nowrap justify-content-end gap-1 gap-xl-3 order-1 order-lg-2 flex-grow-1"><!-- From file: /knowledge/static/src/xml/form_controller.xml ; expr="//div[hasclass('o_cp_pager')]" ; position="before" --><button class="o_knowledge_icon_search btn opacity-trigger-hover" type="button" title="Buscar en artículos de Información"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" class="o_ui_app_icon oi oi-fw"><path fill="var(--oi-color, #1AD3BB)" d="M21 0c-2 0-4 2-4 3.99V12h18v20.071l5.428 3.748A1 1 0 0 0 42 35.001V0H21Z" class="opacity-50 opacity-100-hover"></path><path fill="var(--oi-color, #985184)" d="M8 17.99C8 16 10 14 12 14h21v35a1 1 0 0 1-1.572.82L23 44c-1.5-1-3.5-1-5 0l-8.428 5.82A1 1 0 0 1 8 49V17.99Z"></path><path fill="var(--oi-color, #005E7A)" d="M33 30.658 32 30c-1.5-1-3.5-1-5 0l-8.428 5.82A1 1 0 0 1 17 35V14h16v16.658Z"></path></svg></button></div></div><!-- From file: /saas_trial/static/src/owl/saas_display/control_panel.xml ; expr="//div[hasclass('o_control_panel')]" ; position="inside" --></div><main class="o_content"><!-- From file: /mail/static/src/chatter/web/form_controller.xml ; expr="//Layout/t[@t-component='props.Renderer']" ; position="attributes" --><!-- From file: /saas_trial/static/src/owl/saas_display/form_controller.xml ; expr="//Layout/t[@t-component]" ; position="before" --><div class="o_form_renderer o_form_editable d-flex d-print-block flex-column o_form_dirty"><div class="o_form_sheet_bg"><div class="o_form_sheet position-relative"><div class="o_group row align-items-start"><div class="o_inner_group grid col-lg-6"><div class="o_cell o_wrap_label text-break text-900"><label class="o_form_label" for="name_0">Nombre de campo<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;name&quot;,&quot;label&quot;:&quot;Nombre de campo&quot;,&quot;type&quot;:&quot;char&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:&quot;True&quot;,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true" title="">?</sup></label></div><div class="o_cell o_wrap_input text-break mb-3 mb-sm-0" style=""><div name="name" class="o_field_widget o_required_modifier o_field_char"><input class="o_input" id="name_0" type="text" autocomplete="off"><div class="o_field_input_buttons"></div></div></div><div class="o_cell o_wrap_label text-break text-900"><label class="o_form_label" for="field_description_0">Etiqueta de campo<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;field_description&quot;,&quot;label&quot;:&quot;Etiqueta de campo&quot;,&quot;type&quot;:&quot;char&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:&quot;True&quot;,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input text-break mb-3 mb-sm-0" style=""><div name="field_description" class="o_field_widget o_required_modifier o_field_char"><input class="o_input o_field_translate" id="field_description_0" type="text" autocomplete="off"><div class="o_field_input_buttons"></div></div></div><div class="o_cell o_wrap_label text-break text-900"><label class="o_form_label" for="model_id_0">Modelo<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;model_id&quot;,&quot;label&quot;:&quot;Modelo&quot;,&quot;help&quot;:&quot;El modelo al que pertenece este campo.&quot;,&quot;type&quot;:&quot;many2one&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;domain&quot;:[],&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:&quot;state != &#39;manual&#39;&quot;,&quot;required&quot;:&quot;True&quot;,&quot;changeDefault&quot;:false,&quot;relation&quot;:&quot;ir.model&quot;}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input text-break mb-3 mb-sm-0" style=""><div name="model_id" class="o_field_widget o_required_modifier o_field_many2one"><div class="o_many2one"><div class="o_field_many2one_selection"><div class="o_input_dropdown"><div class="o-autocomplete dropdown"><input type="text" class="o-autocomplete--input o_input pe-3 text-truncate" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" id="model_id_0" autocomplete="off" placeholder="" title="" aria-expanded="false"></div><span class="o_dropdown_button"></span></div><button class="o_external_button btn btn-link text-action px-1" draggable="false" tabindex="-1" type="button" aria-label="Enlace interno" data-tooltip="Enlace interno" title=""><i class="oi oi-arrow-right"></i></button></div></div></div></div></div><div class="o_inner_group grid col-lg-6"><div class="o_cell o_wrap_label text-break text-900"><label class="o_form_label" for="ttype_0">Tipo de campo<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;ttype&quot;,&quot;label&quot;:&quot;Tipo de campo&quot;,&quot;type&quot;:&quot;selection&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:&quot;True&quot;,&quot;changeDefault&quot;:false,&quot;selection&quot;:[[&quot;binary&quot;,&quot;binario&quot;],[&quot;boolean&quot;,&quot;booleano&quot;],[&quot;char&quot;,&quot;carácter&quot;],[&quot;date&quot;,&quot;fecha&quot;],[&quot;datetime&quot;,&quot;fecha y hora&quot;],[&quot;float&quot;,&quot;número flotante&quot;],[&quot;html&quot;,&quot;html&quot;],[&quot;integer&quot;,&quot;entero&quot;],[&quot;json&quot;,&quot;json&quot;],[&quot;many2many&quot;,&quot;many2many&quot;],[&quot;many2one&quot;,&quot;many2one&quot;],[&quot;many2one_reference&quot;,&quot;many2one_reference&quot;],[&quot;monetary&quot;,&quot;monetario&quot;],[&quot;one2many&quot;,&quot;one2many&quot;],[&quot;properties&quot;,&quot;propiedades&quot;],[&quot;properties_definition&quot;,&quot;properties_definition&quot;],[&quot;reference&quot;,&quot;referencia&quot;],[&quot;selection&quot;,&quot;selección&quot;],[&quot;text&quot;,&quot;texto&quot;],[&quot;vector&quot;,&quot;vector&quot;]]}}" data-tooltip-touch-tap-to-show="true" title="">?</sup></label></div><div class="o_cell o_wrap_input text-break mb-3 mb-sm-0" style=""><div name="ttype" class="o_field_widget o_required_modifier o_field_selection"><div class="o_select_menu w-auto position-relative o_input_dropdown border-0" data-id="6"><div class="w-100 d-flex flex-wrap o-dropdown dropdown-toggle dropdown" aria-expanded="false"><input type="text" autocomplete="selectMenuAutocompleteOff" autocorrect="off" spellcheck="false" class="o_input o_select_menu_toggler o_select_menu_input" id="ttype_0" name=""><span class="o_select_menu_caret align-self-center"></span></div></div></div></div><div class="o_cell o_wrap_label text-break text-900"><label class="o_form_label" for="help_0">Campo ayuda<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;help&quot;,&quot;label&quot;:&quot;Campo ayuda&quot;,&quot;type&quot;:&quot;text&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:null,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input text-break mb-3 mb-sm-0" style=""><div name="help" class="o_field_widget o_field_text"><div style="height: 50px;"><textarea class="o_input o_field_translate" id="help_0" rows="2" style="height: 50px; border-top-width: 0px; border-bottom-width: 1px; padding: 1px 35px 1px 0px;" spellcheck="false"></textarea><div class="o_field_input_buttons"></div></div></div></div></div></div><div class="o_notebook d-flex w-100 horizontal flex-column"><div class="o_notebook_headers"><ul class="nav nav-tabs flex-row flex-nowrap"><li class="nav-item flex-nowrap"><button class="nav-link active position-relative cursor-default z-1" role="tab" tabindex="0" name="base">Propiedades</button></li><li class="nav-item flex-nowrap"><button class="nav-link" role="tab" tabindex="0" name="compute">Calcular</button></li><li class="nav-item flex-nowrap"><button class="nav-link" role="tab" tabindex="0" name="groups">Permisos de acceso</button></li><li class="nav-item flex-nowrap"><button class="nav-link" role="tab" tabindex="0" name="ai">IA</button></li></ul></div><div class="o_notebook_content tab-content"><div class="tab-pane active fade show"><div class="o_group row align-items-start"><div class="o_inner_group grid col-lg-6"><div class="o_wrap_field_boolean d-flex d-sm-contents mb-3 mb-sm-0"><div class="o_cell o_wrap_label flex-sm-grow-0 text-break text-900"><label class="o_form_label" for="required_0">Requerido<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;required&quot;,&quot;label&quot;:&quot;Requerido&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:null,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input order-first flex-sm-grow-0 order-sm-0" style=""><div name="required" class="o_field_widget o_field_boolean"><div class="o-checkbox form-check d-inline-block"><input type="checkbox" class="form-check-input" id="required_0"><label class="form-check-label" for="required_0"></label></div></div></div></div><div class="o_wrap_field_boolean d-flex d-sm-contents mb-3 mb-sm-0"><div class="o_cell o_wrap_label flex-sm-grow-0 text-break text-900"><label class="o_form_label" for="readonly_0">Sólo lectura<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;readonly&quot;,&quot;label&quot;:&quot;Sólo lectura&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:null,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input order-first flex-sm-grow-0 order-sm-0" style=""><div name="readonly" class="o_field_widget o_field_boolean"><div class="o-checkbox form-check d-inline-block"><input type="checkbox" class="form-check-input" id="readonly_0"><label class="form-check-label" for="readonly_0"></label></div></div></div></div><div class="o_wrap_field_boolean d-flex d-sm-contents mb-3 mb-sm-0"><div class="o_cell o_wrap_label flex-sm-grow-0 text-break text-900"><label class="o_form_label" for="store_0">Almacenado<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;store&quot;,&quot;label&quot;:&quot;Almacenado&quot;,&quot;help&quot;:&quot;Si el valor está guardado en la base de datos.&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:null,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input order-first flex-sm-grow-0 order-sm-0" style=""><div name="store" class="o_field_widget o_field_boolean"><div class="o-checkbox form-check d-inline-block"><input type="checkbox" class="form-check-input" id="store_0"><label class="form-check-label" for="store_0"></label></div></div></div></div><div class="o_wrap_field_boolean d-flex d-sm-contents mb-3 mb-sm-0"><div class="o_cell o_wrap_label flex-sm-grow-0 text-break text-900"><label class="o_form_label" for="index_0">Indexado<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;index&quot;,&quot;label&quot;:&quot;Indexado&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:null,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input order-first flex-sm-grow-0 order-sm-0" style=""><div name="index" class="o_field_widget o_field_boolean"><div class="o-checkbox form-check d-inline-block"><input type="checkbox" class="form-check-input" id="index_0"><label class="form-check-label" for="index_0"></label></div></div></div></div><div class="o_wrap_field_boolean d-flex d-sm-contents mb-3 mb-sm-0"><div class="o_cell o_wrap_label flex-sm-grow-0 text-break text-900"><label class="o_form_label" for="copied_0">Copiado<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;copied&quot;,&quot;label&quot;:&quot;Copiado&quot;,&quot;help&quot;:&quot;Si el valor será o no copiado al duplicar un registro.&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:null,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input order-first flex-sm-grow-0 order-sm-0" style=""><div name="copied" class="o_field_widget o_field_boolean"><div class="o-checkbox form-check d-inline-block"><input type="checkbox" class="form-check-input" id="copied_0"><label class="form-check-label" for="copied_0"></label></div></div></div></div><div class="o_cell o_wrap_label text-break text-900"><label class="o_form_label" for="tracking_0">Activar el seguimiento de pedidos<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;tracking&quot;,&quot;label&quot;:&quot;Activar el seguimiento de pedidos&quot;,&quot;help&quot;:&quot;Si se establece, se realiza un seguimiento de cada modificación realizada en este campo. El valor se utiliza para ordenar los valores de seguimiento.&quot;,&quot;type&quot;:&quot;integer&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:&quot;ttype in [&#39;binary&#39;, &#39;html&#39;]&quot;,&quot;column_invisible&quot;:null,&quot;readonly&quot;:&quot;state != &#39;manual&#39;&quot;,&quot;required&quot;:null,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input text-break mb-3 mb-sm-0" style=""><div name="tracking" class="o_field_widget o_field_integer"><input inputmode="numeric" class="o_input" autocomplete="off" id="tracking_0" type="text"></div></div><div class="o_cell o_wrap_label text-break text-900"><label class="o_form_label o_form_label_readonly" for="state_1">Tipo<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;state&quot;,&quot;label&quot;:&quot;Tipo&quot;,&quot;type&quot;:&quot;selection&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:&quot;True&quot;,&quot;required&quot;:&quot;True&quot;,&quot;changeDefault&quot;:false,&quot;selection&quot;:[[&quot;manual&quot;,&quot;Campo personalizado&quot;],[&quot;base&quot;,&quot;Campo base&quot;]]}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input text-break mb-3 mb-sm-0" style=""><div name="state" class="o_field_widget o_readonly_modifier o_required_modifier o_field_selection"><span raw-value="manual">Campo personalizado</span></div></div><div class="o_cell o_wrap_label text-break text-900"><label class="o_form_label o_form_label_readonly" for="modules_0">En las aplicaciones<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;modules&quot;,&quot;label&quot;:&quot;En las aplicaciones&quot;,&quot;help&quot;:&quot;Lista de módulos en los que se ha definido el campo&quot;,&quot;type&quot;:&quot;char&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:&quot;True&quot;,&quot;required&quot;:null,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input text-break mb-3 mb-sm-0" style=""><div name="modules" class="o_field_widget o_readonly_modifier o_field_char"><span></span></div></div></div><div class="o_inner_group grid col-lg-6"><div class="o_wrap_field_boolean d-flex d-sm-contents mb-3 mb-sm-0"><div class="o_cell o_wrap_label flex-sm-grow-0 text-break text-900"><label class="o_form_label" for="website_form_blacklisted_0">Lista negra en formularios web<sup class="d-print-none text-info p-1" data-tooltip-template="web.FieldTooltip" data-tooltip-info="{&quot;viewMode&quot;:&quot;form&quot;,&quot;resModel&quot;:&quot;ir.model.fields&quot;,&quot;debug&quot;:true,&quot;field&quot;:{&quot;name&quot;:&quot;website_form_blacklisted&quot;,&quot;label&quot;:&quot;Lista negra en formularios web&quot;,&quot;help&quot;:&quot;Lista negra de este campo para formularios web&quot;,&quot;type&quot;:&quot;boolean&quot;,&quot;widget&quot;:null,&quot;context&quot;:&quot;{}&quot;,&quot;invisible&quot;:null,&quot;column_invisible&quot;:null,&quot;readonly&quot;:null,&quot;required&quot;:null,&quot;changeDefault&quot;:false}}" data-tooltip-touch-tap-to-show="true">?</sup></label></div><div class="o_cell o_wrap_input order-first flex-sm-grow-0 order-sm-0" style=""><div name="website_form_blacklisted" class="o_field_widget o_field_boolean"><div class="o-checkbox form-check d-inline-block"><input type="checkbox" class="form-check-input" id="website_form_blacklisted_0"><label class="form-check-label" for="website_form_blacklisted_0"></label></div></div></div></div></div></div></div></div></div></div></div></div><!-- From file: /knowledge/static/src/xml/form_controller.xml ; expr="//Layout" ; position="inside" --></main></div></div></div><div class="o-main-components-container"><div class="o-overlay-container"><div class="o-overlay-item"><div class="o_tour_anchor" style="position: fixed; top: 9px; left: 682.5px;"></div></div></div><div></div><div class="o-convert-inline"></div><div class="editor_notification_manager o_notification_manager o_upload_progress_toast"></div><div class="o_fullscreen_indication"><p>Presione <span>esc</span> para salir de la vista completa</p></div><div class="o-mail-ChatHub d-print-none"><div class="o-mail-ChatHub-bubbles position-fixed d-flex flex-column align-content-start justify-content-end align-items-center" style="top: unset; left: unset; right: 25px;; --mail-ChatHub-bubbles-bottom: 10px;"><div class="d-flex flex-column align-content-start justify-content-end align-items-center o-gap-1_5"></div></div></div><div class="o_notification_manager"></div></div></body></html>

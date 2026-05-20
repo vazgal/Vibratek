@@ -1,0 +1,312 @@
+¡**LISTO!** **JSON COMPLETO** - **HUB Multi-canal + Odoo Calendar + Showroom**. **Copiar → Pegar → Funciona**:
+
+## 📥 **JSON MASTER - TODO INTEGRADO**
+
+```json
+{
+  "name": "🚀 Domótica HUB Completo - FB/IG/WA + Odoo Calendar",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads-hub-complete",
+        "options": {}
+      },
+      "id": "hub-webhook",
+      "name": "🌐 HUB Leads FB/IG/WhatsApp",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [260, 340]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "source",
+              "name": "source",
+              "value": "={{ $json.entry?.changes?.[0]?.value?.leadgen_id ? 'FACEBOOK' : $json.from ? 'WHATSAPP' : $json.messaging?.[0]?.sender?.id ? 'INSTAGRAM' : 'WEB' }}",
+              "type": "string"
+            },
+            {
+              "id": "phone",
+              "name": "phone",
+              "value": "={{ $json.entry?.changes[0].value.contacts[0].phones[0].phone || $json.entry?.changes[0].value.contacts[0].wa_id || $json.from || '57' + $json.messaging?.[0]?.sender?.id }}",
+              "type": "string"
+            },
+            {
+              "id": "name",
+              "name": "name",
+              "value": "={{ $json.entry?.changes[0].value.contacts[0].name || $json.entry?.changes[0].value.field_data?.[0]?.values?.[0] || 'Lead ' + new Date().toISOString() }}",
+              "type": "string"
+            },
+            {
+              "id": "message",
+              "name": "message",
+              "value": "={{ $json.entry?.changes[0].value.field_data?.map(f=>f.name+':'+f.values).join(', ') || $json.message || $json.messaging?.[0]?.message?.text || 'Nuevo lead' }}",
+              "type": "string"
+            },
+            {
+              "id": "email",
+              "name": "email",
+              "value": "={{ $json.entry?.changes[0].value.contacts[0].emails?.[0]?.email || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "timestamp",
+              "name": "timestamp",
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "parse-multi",
+      "name": "🔍 Parsear Todos Canales",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [500, 340]
+    },
+    {
+      "parameters": {
+        "url": "=https://{{ $env['ODOO_URL'] }}/xmlrpc/2/object",
+        "options": {
+          "timeout": 30000
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\n      $env['ODOO_DB'],\n      $env['ODOO_USER'],\n      $env['ODOO_PASSWORD'],\n      \"crm.lead\",\n      \"create\",\n      [{\n        \"name\": \"🏠 \" + $('Parsear Todos Canales').item.json.name,\n        \"phone\": $('Parsear Todos Canales').item.json.phone,\n        \"email_from\": $('Parsear Todos Canales').item.json.email,\n        \"description\": \"Canal: \" + $('Parsear Todos Canales').item.json.source + \"\\n\" + $('Parsear Todos Canales').item.json.message + \"\\n\" + $('Parsear Todos Canales').item.json.timestamp,\n        \"x_source\": $('Parsear Todos Canales').item.json.source,\n        \"team_id\": 1,\n        \"stage_id\": 2\n      }]\n    ]\n  }\n} }}",
+        "contentType": "json"
+      },
+      "id": "create-crm-lead",
+      "name": "💾 Crear Lead Odoo CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [740, 340]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "customer_name",
+              "name": "customer_name",
+              "value": "={{ $('Parsear Todos Canales').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "lead_id",
+              "name": "lead_id",
+              "value": "={{ $node['Crear Lead Odoo CRM'].json.result }}",
+              "type": "number"
+            },
+            {
+              "id": "source_channel",
+              "name": "source_channel",
+              "value": "={{ $('Parsear Todos Canales').item.json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "full_message",
+              "name": "full_message",
+              "value": "={{ $('Parsear Todos Canales').item.json.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "context-lead",
+      "name": "📊 Contexto Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [980, 340]
+    },
+    {
+      "parameters": {
+        "resource": "chat",
+        "operation": "create",
+        "model": "gpt-4-turbo-preview",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "🏠 **DOMÓTICA + AUDIO PRO - QUALIFICADOR LEADS**\n\n**SERVICIOS:**\n💡 LUTRON (luces inteligentes)\n🏠 CONTROL4 (automatización total)\n🪟 VANTAGE (persianas motorizadas)\n🔊 SONOS (multiroom)\n🎬 KLIPSCH (cine en casa)\n\n**CLIENTE:** {{ $('Contexto Lead').item.json.customer_name }}\n**CANAL:** {{ $('Contexto Lead').item.json.source_channel }}\n**MENSAJE:** {{ $('Contexto Lead').item.json.full_message }}\n\n**QUALIFICA (1-10):**\n🔥 10 = Casa nueva/penthouse/urgente\n8-9 = Remodelación seria/bueno presupuesto\n6-7 = Interesado general\n<6 = Consulta básica\n\n**RESPUESTA FORMATO EXACTO:**\n```\nPUNTUACION: X/10\nSERVICIO: [Lutron/Control4/Sonos/etc]\nPRIORIDAD: [ALTA/MEDIA/BAJA]\nRESPUESTA: [mensaje corto para enviar]\nSHOWROOM: [SI/NO]\n```\n\n**SI PUNTUACION ≥8:** Recomendar showroom YA"
+            },
+            {
+              "role": "user",
+              "content": "={{ $('Contexto Lead').item.json.full_message }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.3,
+          "maxTokens": 400
+        }
+      },
+      "id": "ai-qualifier",
+      "name": "🤖 IA Qualificador Pro",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.1,
+      "position": [1220, 340],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-main",
+          "name": "OpenAI Domótica"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "score-high",
+              "leftValue": "={{ $node['IA Qualificador Pro'].json.choices[0].message.content }}",
+              "rightValue": "PUNTUACION: 8",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "score-top",
+              "leftValue": "={{ $node['IA Qualificador Pro'].json.choices[0].message.content }}",
+              "rightValue": "PUNTUACION: (9|10)",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "hot-lead-check",
+      "name": "🔥 Lead CALIENTE?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1460, 340]
+    },
+    {
+      "parameters": {
+        "url": "=https://{{ $env['ODOO_URL'] }}/xmlrpc/2/object",
+        "options": {},
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\n      $env['ODOO_DB'],\n      $env['ODOO_USER'],\n      $env['ODOO_PASSWORD'],\n      \"crm.lead\",\n      \"write\",\n      [$('Contexto Lead').item.json.lead_id],\n      {\n        \"x_ai_score\": parseInt($node['IA Qualificador Pro'].json.choices[0].message.content.match(/PUNTUACION: (\\\\d+)/)[1]),\n        \"x_prioridad\": $node['IA Qualificador Pro'].json.choices[0].message.content.match(/PRIORIDAD: (.*)/)[1],\n        \"stage_id\": $('Contexto Lead').item.json.source_channel === 'FACEBOOK' ? 3 : 2\n      }\n    ]\n  }\n} }}",
+        "contentType": "json"
+      },
+      "id": "update-lead-score",
+      "name": "📈 Actualizar Score Odoo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1700, 340]
+    },
+    {
+      "parameters": {
+        "url": "=https://{{ $env['ODOO_URL'] }}/xmlrpc/2/object",
+        "options": {},
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\n      $env['ODOO_DB'],\n      $env['ODOO_USER'],\n      $env['ODOO_PASSWORD'],\n      \"calendar.event\",\n      \"create\",\n      [{\n        \"name\": \"🏪 SHOWROOM \" + $('Contexto Lead').item.json.customer_name + \" (Score \" + $node['IA Qualificador Pro'].json.choices[0].message.content.match(/PUNTUACION: (\\\\d+)/)[1] + \"/10)\",\n        \"partner_ids\": [[6, 0, [$('Contexto Lead').item.json.lead_id]]],\n        \"start\": new Date(Date.now() + 24*60*60*1000).toISOString().split('T')[0] + ' 10:00:00',\n        \"stop\": new Date(Date.now() + 24*60*60*1000).toISOString().split('T')[0] + ' 10:30:00',\n        \"description\": \"Lead ID: \" + $('Contexto Lead').item.json.lead_id + \"\\nCanal: \" + $('Contexto Lead').item.json.source_channel + \"\\nScore: \" + $node['IA Qualificador Pro'].json.choices[0].message.content.match(/PUNTUACION: (\\\\d+)/)[1] + \"/10\\n\" + $node['IA Qualificador Pro'].json.choices[0].message.content,\n        \"user_id\": [$env['SHOWROOM_USER_ID'], false, false],\n        \"x_crm_lead_id\": $('Contexto Lead').item.json.lead_id\n      }]\n    ]\n  }\n} }}",
+        "contentType": "json"
+      },
+      "id": "create-calendar-event",
+      "name": "🗓️ Cita Showroom Odoo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1940, 200]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/messages/text",
+        "options": {},
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "to",
+              "value": "={{ $('Parsear Todos Canales').item.json.phone }}@c.us"
+            },
+            {
+              "name": "body",
+              "value": "=🏪 **¡CITA SHOWROOM CREADA AUTOMÁTICAMENTE!** ✅\\n\\n👤 *{{ $('Contexto Lead').item.json.customer_name }}*\\n📅 *Mañana 10:00 AM*\\n⏱️ *30 minutos*\\n📍 *{{ $env['SHOWROOM_DIRECCION'] }}*\\n\\n🔥 *Tu proyecto score {{ $node['IA Qualificador Pro'].json.choices[0].message.content.match(/PUNTUACION: (\\\\d+)/)[1] }}/10*\\n\\n**EXPERIMENTARÁS EN VIVO:**\\n💡 Lutron - Luces mágicas\\n🏠 Control4 - Control total voz\\n🔊 Sonos - 8 zonas simultáneas\\n🎬 Klipsch - Dolby Atmos inmersivo\\n\\n🎁 **BONO EXCLUSIVO:**\\n✅ 10% OFF primera fase proyecto\\n✅ Asesoría arquitecto GRATIS\\n\\n**CONFIRMAR:** Responder *OK*\\n**CAMBIO:** Responder *OTRO HORARIO*\\n**CANCELAR:** Responder *NO*\\n\\n👇 *{{ $node['IA Qualificador Pro'].json.choices[0].message.content.match(/RESPUESTA: (.*)/s)[1] }}*"
+            }
+          ]
+        }
+      },
+      "id": "whatsapp-invite",
+      "name": "📱 Invitación WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1940, 460]
+    },
+    {
+      "parameters": {
+        "fromEmail": "{{ $env['NOREPLY_EMAIL'] }}",
+        "toEmail": "{{ $env['VENTAS_EMAIL'] }}, {{ $('Parsear Todos Canales').item.json.email || $env['VENTAS_EMAIL'] }}",
+        "subject": "🚨 CITA SHOWROOM {{ $('Contexto Lead').item.json.customer_name }} - Score {{ $node['IA Qualificador Pro'].json.choices[0].message.content.match(/PUNTUACION: (\\\\d+)/)[1] }}/10",
+        "emailType": "html",
+        "html": "={{ `<h1>🏪 NUEVA CITA SHOWROOM AUTOMÁTICA</h1>\n<p><strong>Lead:</strong> ${$('Contexto Lead').item.json.customer_name}<br>\n<strong>📱 ${$('Parsear Todos Canales').item.json.phone}</strong><br>\n<strong>Canal:</strong> ${$('Contexto Lead').item.json.source_channel}<br>\n<strong>Score AI:</strong> ${$node['IA Qualificador Pro'].json.choices[0].message.content.match(/PUNTUACION: (\\d+)/)[1]}/10 🔥</p>\n\n<p><strong>🗓️ MAÑANA 10:00 AM</strong></p>\n\n<p><a href='https://tu-odoo.com/web#action=calendar.action_calendar_event&model=calendar.event&view_type=calendar'>📅 VER CALENDARIO</a> |\n<a href='https://tu-odoo.com/web#id=${$('Contexto Lead').item.json.lead_id}&model=crm.lead'>👤 CRM LEAD #${$('Contexto Lead').item.json.lead_id}</a></p>\n\n<hr>\n<p><em>Lead Score: ${$node['IA Qualificador Pro'].json.choices[0].message.content}</em></p>` }}",
+        "options": {}
+      },
+      "id": "email-alert",
+      "name": "📧 ALERTA Ventas + Cliente",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [2180, 340],
+      "credentials": {
+        "smtp": {
+          "id": "smtp-main",
+          "name": "SMTP Domótica"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "🌐 HUB Leads FB/IG/WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "🔍 Parsear Todos Canales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔍 Parsear Todos Canales": {
+      "main": [

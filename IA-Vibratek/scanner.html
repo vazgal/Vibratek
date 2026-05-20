@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibratek Vision AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    
+    <style>
+        body {
+            margin: 0; padding: 0; background-color: #f4f6f9; color: #2d3436;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100vh;
+        }
+        
+        .header {
+            width: 100%; padding: 15px 0; text-align: center; background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 1px solid #eaeaea; margin-bottom: 20px;
+        }
+        h2 { margin: 0; font-size: 24px; color: #0984e3; font-weight: 600; }
+        
+        .stats-card {
+            background: white; padding: 10px 30px; border-radius: 15px; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); text-align: center; margin-bottom: 15px;
+        }
+        .stats-number { font-size: 24px; font-weight: bold; color: #0984e3; margin: 2px 0;}
+        .stats-label { font-size: 11px; color: #636e72; text-transform: uppercase; letter-spacing: 1px;}
+
+        /* Contenedor de la cámara */
+        #video-container {
+            width: 85%; max-width: 350px; height: 350px; background-color: #000;
+            border-radius: 20px; overflow: hidden; position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 4px solid #fff;
+        }
+        video { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* Panel de Resultados de IA */
+        #ai-result-card {
+            width: 85%; max-width: 350px; background: #2d3436; color: white;
+            border-radius: 15px; padding: 15px 0; margin-top: -20px; z-index: 10;
+            text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.2); display: none;
+        }
+        #ai-label { font-size: 20px; font-weight: bold; color: #55efc4; }
+        #ai-prob { font-size: 14px; color: #b2bec3; margin-top: 5px; }
+
+        .btn {
+            background-color: #0984e3; color: white; border: none; padding: 16px 0;
+            font-size: 16px; font-weight: 600; border-radius: 12px; margin-top: 25px;
+            cursor: pointer; width: 85%; max-width: 350px; box-shadow: 0 8px 15px rgba(9, 132, 227, 0.3);
+        }
+        .btn-capture { background-color: #00b894; box-shadow: 0 8px 15px rgba(0, 184, 148, 0.3); display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>👁️ Vibratek Vision</h2>
+    </div>
+
+    <div class="stats-card">
+        <div class="stats-label">Máquinas en Base de Datos</div>
+        <div class="stats-number" id="counterDisplay">0</div>
+    </div>
+
+    <div id="video-container">
+        <video id="camera-feed" autoplay playsinline></video>
+    </div>
+    
+    <div id="ai-result-card">
+        <div id="ai-label">Iniciando Red Neuronal...</div>
+        <div id="ai-prob">Cargando pesos matemáticos</div>
+    </div>
+
+    <button class="btn" id="btn-start" onclick="initSystem()">Activar Escáner y Cargar IA</button>
+    <button class="btn btn-capture" id="btn-capture" onclick="registrarEquipo()">💾 Guardar Equipo Identificado</button>
+
+    <script type="text/javascript">
+        // Base de datos local para el contador
+        let maquinasRegistradas = localStorage.getItem('vibratek_count') || 0;
+        document.getElementById('counterDisplay').innerText = maquinasRegistradas;
+
+        // Variables de la IA
+        const URL = "./my_model/"; // Apunta a tu carpeta local
+        let model, maxPredictions;
+        const video = document.getElementById('camera-feed');
+        let isAILoaded = false;
+
+        async function initSystem() {
+            // 1. Ocultar botón inicial
+            document.getElementById('btn-start').style.display = 'none';
+            document.getElementById('ai-result-card').style.display = 'block';
+
+            // 2. Encender Cámara Trasera
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: 'environment', width: {ideal: 720} } 
+                });
+                video.srcObject = stream;
+            } catch (err) {
+                document.getElementById('ai-label').innerText = "Error de Cámara";
+                alert("Permite el acceso a la cámara para usar la IA.");
+                return;
+            }
+
+            // 3. Cargar el Modelo de Google Teachable Machine
+            const modelURL = URL + "model.json";
+            const metadataURL = URL + "metadata.json";
+            
+            try {
+                model = await tmImage.load(modelURL, metadataURL);
+                maxPredictions = model.getTotalClasses();
+                isAILoaded = true;
+                
+                // Mostrar botón de guardar y arrancar el bucle de predicción
+                document.getElementById('btn-capture').style.display = 'block';
+                window.requestAnimationFrame(predictLoop);
+                
+            } catch (error) {
+                document.getElementById('ai-label').innerText = "Error cargando IA";
+                document.getElementById('ai-prob').innerText = "¿Creaste la carpeta 'my_model'?";
+            }
+        }
+
+        // Bucle infinito que lee la cámara y se lo pasa a la IA
+        async function predictLoop() {
+            if (isAILoaded) {
+                // Le pasamos el video en vivo directamente a la red neuronal
+                const prediction = await model.predict(video);
+                
+                // Buscar la clase con el porcentaje más alto
+                let highestProb = 0;
+                let bestClass = "";
+                
+                for (let i = 0; i < maxPredictions; i++) {
+                    if (prediction[i].probability > highestProb) {
+                        highestProb = prediction[i].probability;
+                        bestClass = prediction[i].className;
+                    }
+                }
+                
+                // Actualizar la pantalla en tiempo real
+                document.getElementById('ai-label').innerText = "Detección: " + bestClass;
+                document.getElementById('ai-prob').innerText = "Precisión: " + (highestProb * 100).toFixed(1) + "%";
+            }
+            
+            // Volver a llamar al bucle en el siguiente frame (aprox 30 veces por segundo)
+            window.requestAnimationFrame(predictLoop);
+        }
+
+        // Guardar el registro al hacer clic
+        function registrarEquipo() {
+            let deteccionActual = document.getElementById('ai-label').innerText.replace("Detección: ", "");
+            
+            if (deteccionActual === "Fondo Vacio" || deteccionActual.includes("Iniciando")) {
+                alert("⚠️ Apunta la cámara a una máquina válida antes de registrar.");
+                return;
+            }
+
+            // Aumentar contador y guardar en el celular
+            maquinasRegistradas++;
+            localStorage.setItem('vibratek_count', maquinasRegistradas);
+            document.getElementById('counterDisplay').innerText = maquinasRegistradas;
+            
+            alert("✅ " + deteccionActual + " guardado exitosamente en el sistema Vibratek.");
+        }
+    </script>
+</body>
+</html>
